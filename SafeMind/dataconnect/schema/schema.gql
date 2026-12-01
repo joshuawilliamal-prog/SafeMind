@@ -1,0 +1,46 @@
+type User @table {
+  email: String!
+  role: String!
+  name: String!
+  bio: String
+  specialty: String
+}
+
+type JournalEntry @table {
+  user: User!
+  moodScore: Int!
+  content: String!
+  tags: String
+  createdAt: Timestamp
+}
+
+type ProfessionalProfile @table {
+  user: User!
+  licenseNumber: String!
+  hourlyRate: Float!
+  rating: Float
+  availabilityHours: String
+}
+
+type Appointment @table {
+  patient: User!
+  professional: User!
+  dateTime: Timestamp!
+  status: String!
+  notes: String
+}
+
+type SessionNote @table {
+  appointment: Appointment!
+  professional: User!
+  content: String!
+  createdAt: Timestamp
+}
+
+type Resource @table {
+  title: String!
+  contentType: String!
+  contentUrl: String!
+  difficultyLevel: String
+  category: String
+}

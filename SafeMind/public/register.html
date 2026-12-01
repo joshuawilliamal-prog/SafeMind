@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeMind - Create Account</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+    <main class="auth-container">
+        <header class="auth-header">
+            <button type="button" class="back-btn" onclick="navigateTo('index.html')" aria-label="Voltar para a tela de login">
+                ❮
+            </button>
+        </header>
+
+        <h2 class="page-title">Create Your Account</h2>
+
+        <form id="register-form" class="auth-form" novalidate>
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    id="reg-name" 
+                    class="input-field" 
+                    placeholder="Name" 
+                    autocomplete="name"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <input 
+                    type="email" 
+                    id="reg-email" 
+                    class="input-field" 
+                    placeholder="Email" 
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <input 
+                    type="password" 
+                    id="reg-password" 
+                    class="input-field" 
+                    placeholder="Password" 
+                    autocomplete="new-password"
+                    required
+                > 
+                <button type="button" class="btn-toggle-password" aria-label="Alternar visualização da senha">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                </button>
+
+            </div>
+
+            <div class="input-group">
+                <input 
+                    type="tel" 
+                    id="reg-phone" 
+                    class="input-field" 
+                    placeholder="Telephone" 
+                    autocomplete="tel"
+                    maxlength="15"
+                    oninput="formatPhoneInput(event)"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="action-btn">Create</button>
+        </form>
+
+        <section class="social-section">
+            <p class="social-text">or create with</p>
+            <button type="button" class="btn-google" data-provider="google" aria-label="Cadastrar com Google">
+                <svg class="google-icon-svg" viewBox="0 0 24 24" width="22" height="22">
+                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
+                    <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+                </svg>
+                <span>Continue with Google</span>
+            </button>
+        </section>
+    </main>
+
+    <script src="js/auth.js"></script>
+
+    <!-- Firebase: Cadastro com email/senha e Google -->
+    <script type="module">
+        import { registerWithEmail, loginWithGoogle } from './js/auth-firebase.js';
+
+        // ── Cadastro com email/senha ──
+        const registerForm = document.getElementById('register-form');
+        if (registerForm) {
+            registerForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name     = document.getElementById('reg-name').value.trim();
+                const email    = document.getElementById('reg-email').value.trim();
+                const password = document.getElementById('reg-password').value.trim();
+                const phone    = document.getElementById('reg-phone').value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (!name)                      { alert('Digite seu nome completo.'); return; }
+                if (!emailRegex.test(email))    { alert('Insira um e-mail válido.'); return; }
+                if (password.length < 6)        { alert('A senha deve ter pelo menos 6 caracteres.'); return; }
+                if (!phone)                     { alert('Digite seu número de telefone.'); return; }
+
+                registerWithEmail(name, email, password, phone);
+            });
+        }
+
+        // ── Cadastro com Google ──
+        const googleBtn = document.querySelector('[data-provider="google"]');
+        if (googleBtn) {
+            googleBtn.addEventListener('click', () => loginWithGoogle());
+        }
+    </script>
+
+    <script src="js/validation.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeMind - Meu Perfil</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/perfil.css">
+</head>
+<body>
+
+    <main class="auth-container profile-layout">
+        
+        <header class="profile-header">
+            <a href="dashboard.html" class="back-btn" style="text-decoration: none;">❮</a>
+            <h2 class="header-title">Meu Perfil</h2>
+            <div style="width: 24px;"></div> 
+        </header>
+
+        <div class="profile-card-main">
+            <div class="avatar-container">
+                <span class="avatar-text" id="user-avatar">U</span>
+            </div>
+            <h3 class="user-display-name" id="user-name">Nome do Usuário</h3>
+            <p class="user-display-email" id="user-email">usuario@email.com</p>
+        </div>
+
+        <div class="profile-options-menu">
+            
+            <button type="button" class="profile-option-item" onclick="window.location.href='editar-perfil.html'">
+                <span class="option-icon">👤</span>
+                <span class="option-text">Editar Informações</span>
+                <span class="option-arrow">❯</span>
+            </button>
+
+            <button type="button" class="profile-option-item">
+                <span class="option-icon">⚙️</span>
+                <span class="option-text">Configurações do App</span>
+                <span class="option-arrow">❯</span>
+            </button>
+
+            <button type="button" class="profile-option-item">
+                <span class="option-icon">📊</span>
+                <span class="option-text">Histórico de Humor</span>
+                <span class="option-arrow">❯</span>
+            </button>
+
+            <button type="button" class="profile-option-item">
+                <span class="option-icon">💬</span>
+                <span class="option-text">Ajuda & Suporte</span>
+                <span class="option-arrow">❯</span>
+            </button>
+
+        </div>
+
+        <button type="button" class="logout-btn" id="btn-logout">Sair da Conta</button>
+
+        <footer class="bottom-nav">
+            <a href="dashboard.html" class="nav-item" style="text-decoration: none;">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">início</span>
+            </a>
+            <a href="musica.html" class="nav-item" style="text-decoration: none;">
+                <span class="nav-icon">🎵</span>
+                <span class="nav-text">música</span>
+            </a>
+            <a href="agendar.html" class="nav-item" style="text-decoration: none;">
+                <span class="nav-icon">🛌</span>
+                <span class="nav-text">Agendar</span>
+            </a>
+            <a href="perfil.html" class="nav-item active" style="text-decoration: none;">
+                <span class="nav-icon">👤</span>
+                <span class="nav-text">perfil</span>
+            </a>
+        </footer>
+
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Carrega dados do perfil salvos
+            const savedProfile = JSON.parse(localStorage.getItem('userProfile'));
+            
+            if (savedProfile && savedProfile.nome) {
+                const nameElement = document.getElementById('user-name');
+                const avatarElement = document.getElementById('user-avatar');
+                
+                nameElement.textContent = savedProfile.nome;
+                
+                // Pega a primeira letra do nome para o avatar
+                avatarElement.textContent = savedProfile.nome.trim().charAt(0).toUpperCase();
+            }
+
+            // 2. Ação de Logout
+            document.getElementById('btn-logout').addEventListener('click', () => {
+                // Limpa os dados da sessão local (opcional)
+                localStorage.removeItem('userProfile');
+                localStorage.removeItem('userAddress');
+                localStorage.removeItem('userPhone');
+                
+                window.location.replace('index.html');
+            });
+        });
+    </script>
+</body>
+</html>

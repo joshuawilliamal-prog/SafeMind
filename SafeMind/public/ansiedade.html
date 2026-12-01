@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ansiedade - Se Acalme</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="body-desabafar">
+
+    <a href="dashboard.html" class="btn-voltar">❮</a>
+
+        <div class="conteudo-ansiedade">
+            
+            <div class="card-distracao">
+                <h3>Respiração Controlada</h3>
+                <p class="subtexto-distracao">Acompanhe o círculo para regular seus batimentos</p>
+                <div class="guia-respiracao-box">
+                    <div class="circulo-pulmao" id="pulmao"></div>
+                    <span id="texto-respirar" class="status-respirar">Inhale...</span>
+                </div>
+            </div>
+
+            <div class="card-distracao text-center">
+                <h3>Fidget Spinner</h3>
+                <p class="subtexto-distracao">Toque ou clique nele para fazê-lo girar!</p>
+                <div class="spinner-wrapper">
+                    <div class="fidget-spinner" id="spinner">
+                        <div class="centro"></div>
+                        <div class="asa asa-1"></div>
+                        <div class="asa asa-2"></div>
+                        <div class="asa asa-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-distracao">
+                <h3>Plástico Bolha</h3>
+                <p class="subtexto-distracao">Toque nas bolinhas para estourar e relaxar</p>
+                <div class="pop-it-grid">
+                    <div class="bolinha" onclick="estourar(this)"></div>
+                    <div class="bolinha" onclick="estourar(this)"></div>
+                    <div class="bolinha" onclick="estourar(this)"></div>
+                    <div class="bolinha" onclick="estourar(this)"></div>
+                    <div class="bolinha" onclick="estourar(this)"></div>
+                    <div class="bolinha" onclick="estourar(this)"></div>
+                    <div class="bolinha" onclick="estourar(this)"></div>
+                    <div class="bolinha" onclick="estourar(this)"></div>
+                    <div class="bolinha" onclick="estourar(this)"></div>
+                </div>
+                <button class="btn-reset" onclick="resetarPopIt()">Resetar Bolinhas</button>
+            </div>
+
+            <div class="card-distracao">
+                <h3>Sons Calmantes</h3>
+                <p class="subtexto-distracao">Clique para ativar ou desligar frequências de relaxamento</p>
+                <div class="botoes-sons-grid">
+                    <button class="som-btn" onclick="alternarSom('chuva', this)">🌧️ Rain</button>
+                    <button class="som-btn" onclick="alternarSom('mar', this)">🌊 Ocean</button>
+                    <button class="som-btn" onclick="alternarSom('floresta', this)">🍃 Nature</button>
+                </div>
+            </div>
+
+        </div>
+
+
+    <script>
+        const spinner = document.getElementById('spinner');
+        let velocidadeAtual = 0;
+        let angulo = 0;
+
+        spinner.addEventListener('click', () => {
+            velocidadeAtual += 35;
+            if (velocidadeAtual > 150) velocidadeAtual = 150;
+        });
+
+        function animarSpinner() {
+            if (velocidadeAtual > 0.2) {
+                angulo += velocidadeAtual;
+                spinner.style.transform = `rotate(${angulo}deg)`;
+                velocidadeAtual *= 0.97;
+            } else {
+                velocidadeAtual = 0;
+            }
+            requestAnimationFrame(animarSpinner);
+        }
+        animarSpinner();
+
+        function estourar(elemento) {
+            if (!elemento.classList.contains('estourada')) {
+                elemento.classList.add('estourada');
+                tocarSomSintetizado(600, 0.1);
+            }
+        }
+        function resetarPopIt() {
+            document.querySelectorAll('.bolinha').forEach(b => b.classList.remove('estourada'));
+        }
+
+        const textoRespirar = document.getElementById('texto-respirar');
+        setInterval(() => {
+            if (textoRespirar.innerText === "Inhale...") {
+                textoRespirar.innerText = "Exhale...";
+            } else {
+                textoRespirar.innerText = "Inhale...";
+            }
+        }, 4000); 
+
+        let audioCtx = null;
+        let osciladoresAtivos = {};
+
+        function tocarSomSintetizado(frequencia, duracao) {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.frequency.value = frequencia;
+            gain.gain.setValueAtTime(0.04, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + duracao);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + duracao);
+        }
+
+        function alternarSom(tipo, botao) {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            if (botao.classList.contains('ativo')) {
+                botao.classList.remove('ativo');
+                if (osciladoresAtivos[tipo]) {
+                    osciladoresAtivos[tipo].stop();
+                    delete osciladoresAtivos[tipo];
+                }
+            } else {
+                botao.classList.add('ativo');
+                
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                if (tipo === 'chuva') { osc.type = 'triangle'; osc.frequency.value = 120; gain.gain.value = 0.15; }
+                else if (tipo === 'mar') { osc.type = 'sine'; osc.frequency.value = 80; gain.gain.value = 0.25; }
+                else { osc.type = 'sine'; osc.frequency.value = 220; gain.gain.value = 0.08; }
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                
+                osciladoresAtivos[tipo] = osc;
+            }
+        }
+    </script>

@@ -1,0 +1,155 @@
+mutation CreateUser {
+  user_insert(data: {id_expr: "auth.uid", email: "user@example.com", name: "New User", role: "patient"})
+}
+
+mutation UpdateUser($name: String!, $bio: String!) @auth(level: USER) {
+  user_update(key: {id_expr: "auth.uid"}, data: {name: $name, bio: $bio})
+}
+
+mutation DeleteUser @auth(level: USER) {
+  user_delete(key: {id_expr: "auth.uid"})
+}
+
+query GetCurrentUser @auth(level: USER) {
+  user(key: {id_expr: "auth.uid"}) {
+    name
+    email
+    bio
+  }
+}
+
+query ListUsers @auth(level: PUBLIC, insecureReason: "Publicly accessible list of users for directory purposes.") {
+  users(limit: 50) {
+    name
+    specialty
+  }
+}
+
+mutation CreateJournalEntry($mood: Int!, $content: String!) @auth(level: USER) {
+  journalEntry_insert(data: {userId_expr: "auth.uid", moodScore: $mood, content: $content})
+}
+
+mutation UpdateJournalEntry($id: UUID!, $mood: Int) @auth(level: USER) {
+  journalEntry_update(key: {id: $id}, data: {moodScore: $mood})
+}
+
+mutation DeleteJournalEntry($id: UUID!) @auth(level: USER) {
+  journalEntry_delete(key: {id: $id})
+}
+
+query GetJournalEntry($id: UUID!) @auth(level: USER) {
+  journalEntry(id: $id) {
+    content
+    moodScore
+  }
+}
+
+query ListMyJournalEntries @auth(level: USER) {
+  journalEntries(where: {userId: {eq_expr: "auth.uid"}}) {
+    content
+    createdAt
+  }
+}
+
+mutation CreateProfessionalProfile($license: String!, $rate: Float!) @auth(level: USER) {
+  professionalProfile_insert(data: {userId_expr: "auth.uid", licenseNumber: $license, hourlyRate: $rate})
+}
+
+mutation UpdateProfessionalProfile($id: UUID!, $rate: Float) @auth(level: USER) {
+  professionalProfile_update(key: {id: $id}, data: {hourlyRate: $rate})
+}
+
+mutation DeleteProfessionalProfile($id: UUID!) @auth(level: USER) {
+  professionalProfile_delete(key: {id: $id})
+}
+
+query GetProfessionalProfile($id: UUID!) @auth(level: PUBLIC, insecureReason: "Profiles are public for discovery.") {
+  professionalProfile(id: $id) {
+    hourlyRate
+    rating
+  }
+}
+
+query ListProfessionalProfiles @auth(level: PUBLIC, insecureReason: "Profiles are public for discovery.") {
+  professionalProfiles {
+    user { name }
+    hourlyRate
+  }
+}
+
+mutation CreateAppointment($proId: UUID!, $dateTime: Timestamp!) @auth(level: USER) {
+  appointment_insert(data: {patientId_expr: "auth.uid", professionalId: $proId, dateTime: $dateTime, status: "pending"})
+}
+
+mutation UpdateAppointmentStatus($id: UUID!, $status: String!) @auth(level: USER) {
+  appointment_update(key: {id: $id}, data: {status: $status})
+}
+
+mutation DeleteAppointment($id: UUID!) @auth(level: USER) {
+  appointment_delete(key: {id: $id})
+}
+
+query GetAppointment($id: UUID!) @auth(level: USER) {
+  appointment(id: $id) {
+    dateTime
+    status
+  }
+}
+
+query ListMyAppointments @auth(level: USER) {
+  appointments(where: {patientId: {eq_expr: "auth.uid"}}) {
+    dateTime
+    status
+  }
+}
+
+mutation CreateSessionNote($aptId: UUID!, $proId: UUID!, $content: String!) @auth(level: USER) {
+  sessionNote_insert(data: {appointmentId: $aptId, professionalId: $proId, content: $content})
+}
+
+mutation UpdateSessionNote($id: UUID!, $content: String!) @auth(level: USER) {
+  sessionNote_update(key: {id: $id}, data: {content: $content})
+}
+
+mutation DeleteSessionNote($id: UUID!) @auth(level: USER) {
+  sessionNote_delete(key: {id: $id})
+}
+
+query GetSessionNote($id: UUID!) @auth(level: USER) {
+  sessionNote(id: $id) {
+    content
+  }
+}
+
+query ListSessionNotes @auth(level: USER) {
+  sessionNotes(where: {professionalId: {eq_expr: "auth.uid"}}) {
+    content
+    createdAt
+  }
+}
+
+mutation CreateResource($title: String!, $url: String!, $type: String!) @auth(level: USER) {
+  resource_insert(data: {title: $title, contentUrl: $url, contentType: $type})
+}
+
+mutation UpdateResource($id: UUID!, $difficulty: String) @auth(level: USER) {
+  resource_update(key: {id: $id}, data: {difficultyLevel: $difficulty})
+}
+
+mutation DeleteResource($id: UUID!) @auth(level: USER) {
+  resource_delete(key: {id: $id})
+}
+
+query GetResource($id: UUID!) @auth(level: PUBLIC, insecureReason: "Learning resources are public.") {
+  resource(id: $id) {
+    title
+    contentUrl
+  }
+}
+
+query ListResources @auth(level: PUBLIC, insecureReason: "Learning resources are public.") {
+  resources {
+    title
+    category
+  }
+}

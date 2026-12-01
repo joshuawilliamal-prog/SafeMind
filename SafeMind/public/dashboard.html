@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeMind - Dashboard</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+    <main class="auth-container dashboard-layout">
+        
+        <header class="dashboard-header">
+            <button class="menu-hamburger-btn" aria-label="Abrir Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </header>
+
+        <section class="welcome-section">
+            <h1 class="welcome-title">Olá <span id="welcome-name">usuário</span> 👋</h1>
+            <p class="welcome-subtitle">Que bom te ver por aqui!</p>
+        </section>
+
+        <section class="mood-card">
+            <div class="mood-emojis-container">
+                <button class="mood-btn mood-feliz" aria-label="Sentindo-se Feliz">
+                    <span class="emoji">😁</span>
+                    <span class="mood-label">FELIZ</span>
+                </button>
+                <button class="mood-btn mood-bem" aria-label="Sentindo-se Bem">
+                    <span class="emoji">😀</span>
+                    <span class="mood-label">BEM</span>
+                </button>
+                <button class="mood-btn mood-medio" aria-label="Sentindo-se Médio">
+                    <span class="emoji">😐</span>
+                    <span class="mood-label">MÉDIO</span>
+                </button>
+                <button class="mood-btn mood-mal" aria-label="Sentindo-se Mal">
+                    <span class="emoji">🙁</span>
+                    <span class="mood-label">MAL</span>
+                </button>
+                <button class="mood-btn mood-triste" aria-label="Sentindo-se Triste">
+                    <span class="emoji">😢</span>
+                    <span class="mood-label">TRISTE</span>
+                </button>
+            </div>
+            <p class="mood-instruction">COMO VOCÊ SE SENTE HOJE?</p>
+        </section>
+
+        <nav class="actions-menu">
+            <a href="desabafar.html" style="text-decoration: none; display: block; width: 100%;">
+                <button class="menu-item-btn">Preciso Desabafar</button>
+            </a>            
+            <a href="ansiedade.html" style="text-decoration: none; display: block; width: 100%;">
+                <button class="menu-item-btn">Ansiedade</button>
+            </a>            
+            <a href="relatório.html" style="text-decoration: none; display: block; width: 100%;">
+                <button class="menu-item-btn">Relatório Mensal</button>
+            </a>
+        </nav>
+
+        <section class="sos-section" style="display: flex; justify-content: center; width: 100%;">
+            <a href="sos.html" style="text-decoration: none; display: flex; justify-content: center; width: 100%; max-width: 350px; margin: 0 auto;">
+                <button class="sos-btn" style="width: 100%;">S.O.S</button>
+            </a>
+        </section>
+
+        <footer class="bottom-nav">
+            <a href="dashboard.html" class="nav-item active" style="text-decoration: none;">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">início</span>
+            </a>
+            <a href="musica.html" class="nav-item" style="text-decoration: none;">
+                <span class="nav-icon">🎵</span>
+                <span class="nav-text">música</span>
+            </a>
+            <a href="agendar.html" class="nav-item" style="text-decoration: none;">
+                <span class="nav-icon">🛌</span>
+                <span class="nav-text">Agendar</span>
+            </a>
+            <a href="perfil.html" class="nav-item" style="text-decoration: none;">
+                <span class="nav-icon">👤</span>
+                <span class="nav-text">perfil</span>
+            </a>
+        </footer>
+
+    </main>
+
+    <script src="js/auth.js"></script>
+
+    <!-- Firebase: proteção de rota + nome do usuário -->
+    <script type="module">
+        import { requireAuth } from './js/auth-firebase.js';
+        requireAuth();
+    </script>
+</body>
+</html>

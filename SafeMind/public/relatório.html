@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório Mensal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="body-desabafar">
+
+    <a href="dashboard.html" class="btn-voltar">❮</a>
+
+    <div class="container-desabafar">
+        <div class="header-titulo">
+            <h1>Seu Progresso</h1>
+            <p style="margin: 5px 0 0 0; color: #546e7a; font-size: 14px;">Análise detalhada do seu bem-estar este mês.</p>
+        </div>
+
+        <div class="conteudo-relatorio">
+            
+            <div class="card-status-mes">
+                <div class="status-item">
+                    <span class="status-numero">14</span>
+                    <span class="status-legenda">Conversas</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-numero" style="color: #2979ff;">78%</span>
+                    <span class="status-legenda">Humor Estável</span>
+                </div>
+            </div>
+
+            <div class="card-relatorio-interativo">
+                <h3>Acompanhamento Semanal</h3>
+                <p class="subtexto-relatorio">Selecione uma semana para analisar o seu padrão de humor:</p>
+                
+                <div class="abas-semanas">
+                    <button class="aba-btn ativa" onclick="mudarSemana(1, this)">Semana 1</button>
+                    <button class="aba-btn" onclick="mudarSemana(2, this)">Semana 2</button>
+                    <button class="aba-btn" onclick="mudarSemana(3, this)">Semana 3</button>
+                    <button class="aba-btn" onclick="mudarSemana(4, this)">Semana 4</button>
+                </div>
+
+                <div class="grafico-container">
+                    <div class="coluna-grafico">
+                        <div class="barra-progresso" id="barra-seg" style="height: 80%; background-color: #2979ff;"></div>
+                        <span class="dia-semana">Seg</span>
+                    </div>
+                    <div class="coluna-grafico">
+                        <div class="barra-progresso" id="barra-ter" style="height: 60%; background-color: #2979ff;"></div>
+                        <span class="dia-semana">Ter</span>
+                    </div>
+                    <div class="coluna-grafico">
+                        <div class="barra-progresso" id="barra-qua" style="height: 90%; background-color: #4caf50;"></div>
+                        <span class="dia-semana">Qua</span>
+                    </div>
+                    <div class="coluna-grafico">
+                        <div class="barra-progresso" id="barra-qui" style="height: 40%; background-color: #ff9800;"></div>
+                        <span class="dia-semana">Qui</span>
+                    </div>
+                    <div class="coluna-grafico">
+                        <div class="barra-progresso" id="barra-sex" style="height: 75%; background-color: #2979ff;"></div>
+                        <span class="dia-semana">Sex</span>
+                    </div>
+                </div>
+
+                <div class="feedback-semanal-box">
+                    <p id="texto-feedback"><strong>Análise:</strong> Na primeira semana você manteve um humor majoritariamente estável. Quarta-feira foi o seu dia mais positivo!</p>
+                </div>
+            </div>
+
+            <div class="secao-psicologo">
+                <p class="Texto-ajuda-profissional">Precisa de um suporte mais aprofundado e especializado?</p>
+                <a href="agendar.html" class="btn-buscar-psicologo">
+                    <span class="icone-btn-psi">🧠</span> Encontrar Psicólogo no App
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const dadosSemanas = {
+            1: { seg: "80%", ter: "60%", qua: "90%", qui: "40%", sex: "75%", feedback: "<strong>Análise:</strong> Na primeira semana você manteve um humor majoritariamente estável. Quarta-feira foi o seu dia mais positivo!" },
+            2: { seg: "40%", ter: "50%", qua: "30%", qui: "70%", sex: "85%", feedback: "<strong>Análise:</strong> Uma semana mais oscilante no início, com melhora significativa na quinta e na sexta-feira após os seus desabafos." },
+            3: { seg: "90%", ter: "85%", qua: "80%", qui: "85%", sex: "95%", feedback: "<strong>Análise:</strong> Excelente semana! Seus níveis de bem-estar se mantiveram altos e lineares em quase todos os dias analisados." },
+            4: { seg: "60%", ter: "40%", qua: "55%", qui: "30%", sex: "50%", feedback: "<strong>Análise:</strong> Dias de maior sobrecarga emocional detectados. Lembra-se de utilizar os exercícios da aba 'Ansiedade' se precisar." }
+        };
+
+        function mudarSemana(numeroSemana, elementoBotao) {
+            document.querySelectorAll('.aba-btn').forEach(btn => btn.classList.remove('ativa'));
+            elementoBotao.classList.add('ativa');
+
+            const dados = dadosSemanas[numeroSemana];
+
+            document.getElementById('barra-seg').style.height = dados.seg;
+            document.getElementById('barra-ter').style.height = dados.ter;
+            document.getElementById('barra-qua').style.height = dados.qua;
+            document.getElementById('barra-qui').style.height = dados.qui;
+            document.getElementById('barra-sex').style.height = dados.sex;
+
+            ajustarCorBarra('barra-seg', dados.seg);
+            ajustarCorBarra('barra-ter', dados.ter);
+            ajustarCorBarra('barra-qua', dados.qua);
+            ajustarCorBarra('barra-qui', dados.qui);
+            ajustarCorBarra('barra-sex', dados.sex);
+
+            document.getElementById('texto-feedback').innerHTML = dados.feedback;
+        }
+
+        function ajustarCorBarra(idBarra, valorPercentual) {
+            const numero = parseInt(valorPercentual);
+            const barra = document.getElementById(idBarra);
+            if(numero >= 80) {
+                barra.style.backgroundColor = "#4caf50"; /* Verde para ótimo */
+            } else if (numero <= 40) {
+                barra.style.backgroundColor = "#ff9800"; /* Laranja para crítico/ansioso */
+            } else {
+                barra.style.backgroundColor = "#2979ff"; /* Azul para estável/normal */
+            }
+        }
+    </script>
+</body>
+</html>

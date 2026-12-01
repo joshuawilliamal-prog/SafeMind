@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeMind - Editar Informações</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/perfil.css">
+</head>
+<body>
+
+    <div class="auth-container profile-layout">
+
+        <!-- Cabeçalho com botão de voltar para perfil.html -->
+        <header class="profile-header">
+            <button class="back-btn" onclick="window.location.href='perfil.html'">❮</button>
+            <h2 class="header-title">Editar Informações</h2>
+            <div style="width: 24px;"></div>
+        </header>
+
+        <!-- Formulário de Edição do Perfil -->
+        <form class="auth-form" id="edit-profile-form" style="width: 100%;">
+            
+            <div class="input-group">
+                <input type="text" id="edit-name" class="input-field" placeholder="Nome Completo" required>
+            </div>
+
+            <div style="display: flex; gap: 15px; width: 100%;">
+                <div class="input-group" style="flex: 1;">
+                    <input type="number" id="edit-age" class="input-field" placeholder="Idade" min="1" max="120" required>
+                </div>
+                <div class="input-group" style="flex: 2;">
+                    <select id="edit-gender" class="input-field" required style="background: transparent;">
+                        <option value="" disabled selected>Selecione o Sexo</option>
+                        <option value="Feminino">Feminino</option>
+                        <option value="Masculino">Masculino</option>
+                        <option value="Outro">Outro</option>
+                        <option value="Prefiro não informar">Prefiro não informar</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="action-btn btn-submit-sms" style="width: 100%; margin-top: 15px;">
+                Salvar Alterações
+            </button>
+
+        </form>
+
+        <hr style="border: none; border-top: 1px solid rgba(0,0,0,0.1); margin: 20px 0; width: 100%;">
+
+        <!-- Opções Adicionais de Endereço e Senha -->
+        <div class="profile-options-menu" style="width: 100%; margin-bottom: 15px;">
+            <button type="button" class="profile-option-item" onclick="window.location.href='alterar-endereco.html'">
+                <span class="option-icon">📍</span>
+                <span class="option-text">Endereço</span>
+                <span class="option-arrow">›</span>
+            </button>
+        
+            <button type="button" class="profile-option-item" onclick="window.location.href='forgot.html'">
+                <span class="option-icon">🔒</span>
+                <span class="option-text">Alterar senha</span>
+                <span class="option-arrow">›</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // 1. Carrega os dados salvos previamente no localStorage (se existirem)
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedProfile = JSON.parse(localStorage.getItem('userProfile'));
+            if (savedProfile) {
+                document.getElementById('edit-name').value = savedProfile.nome || '';
+                document.getElementById('edit-age').value = savedProfile.idade || '';
+                document.getElementById('edit-gender').value = savedProfile.sexo || '';
+            }
+        });
+
+        // 2. Manipula a submissão do formulário e o redirecionamento
+        document.getElementById('edit-profile-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const profileData = {
+                nome: document.getElementById('edit-name').value,
+                idade: document.getElementById('edit-age').value,
+                sexo: document.getElementById('edit-gender').value
+            };
+
+            // Salva as informações localmente
+            localStorage.setItem('userProfile', JSON.stringify(profileData));
+            
+            alert('Informações atualizadas com sucesso!');
+            
+            // Redireciona de volta para a tela de perfil principal
+            window.location.replace('perfil.html');
+        });
+    </script>
+
+</body>
+</html>

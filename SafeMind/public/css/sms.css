@@ -1,0 +1,275 @@
+/* ========================================================
+   SMS VERIFICATION - DESIGN REFINADO & IDÊNTICO À REFERÊNCIA
+   ======================================================== */
+
+/* Container geral e espaçamento vertical */
+.sms-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    position: relative;
+}
+
+/* Seta de voltar no topo */
+.sms-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+/* Caixa com título "SMS Verification" */
+.sms-title-box {
+    background: #e1e3ee;
+    padding: 14px 40px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sms-title-box h2 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: #0b0b12;
+    margin: 0;
+    letter-spacing: -0.3px;
+    text-align: center;
+}
+
+/* Cards brancos arredondados com sombra suave */
+.sms-card {
+    background-color: #ffffff;
+    width: 100%;
+    border-radius: 24px;
+    padding: 26px 22px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+    margin-bottom: 24px;
+    box-sizing: border-box;
+}
+
+/* Primeiro Card: Texto explicativo */
+.instruction-card {
+    padding: 24px 22px;
+}
+
+.instruction-card p {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: #211c27;
+    text-align: center;
+    line-height: 1.55;
+    margin: 0;
+}
+
+.phone-highlight {
+    font-weight: 800;
+    color: #0a0810;
+}
+
+/* Segundo Card: Inputs + Resend code */
+.inputs-card {
+    padding: 30px 20px 24px 20px;
+}
+
+/* Container dos quadradinhos de SMS */
+.digit-container {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 26px;
+    box-sizing: border-box;
+}
+
+/* Inputs individuais estilo iOS / Modern App */
+.sms-digit {
+    width: 46px;
+    height: 52px;
+    background-color: #eef0f6;
+    border: 1px solid #d8dbe5;
+    border-radius: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1622;
+    text-align: center;
+    outline: none;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.sms-digit:focus {
+    background-color: #ffffff;
+    border-color: #a496ca;
+    box-shadow: 0 0 0 3px rgba(164, 150, 202, 0.35);
+    transform: translateY(-2px);
+}
+
+/* Texto Didn't get the code? Resend code */
+.resend-container {
+    text-align: center;
+    width: 100%;
+}
+
+.resend-container p {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14.5px;
+    color: #1a1622;
+    margin: 0;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+/* Botão Resend code / Timer */
+.resend-link {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #15111b;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.resend-link:hover:not(:disabled) {
+    text-decoration: underline;
+    opacity: 0.85;
+}
+
+.resend-link:disabled {
+    cursor: not-allowed;
+    color: #797184;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.resend-timer-badge {
+    color: #635b71;
+    font-weight: 700;
+    font-size: 13.5px;
+}
+
+/* Botão Submit Laranja Arredondado conforme mockup */
+.btn-submit-sms {
+    width: 100%;
+    height: 56px;
+    background-color: #f6b553;
+    border: none;
+    border-radius: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    color: #1e1528;
+    cursor: pointer;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.24);
+    transition: all 0.2s ease;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-submit-sms:hover {
+    background-color: #e5a43f;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
+}
+
+.btn-submit-sms:active {
+    transform: translateY(1px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* Toast para feedback */
+.popup-toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%, 15px);
+    background-color: #2b1f33;
+    color: #ffffff;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: center;
+    max-width: 90%;
+    box-sizing: border-box;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.25s ease;
+}
+
+.popup-toast.visivel {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+/* Box de cadastro de telefone */
+.phone-register-box {
+    text-align: center;
+    padding: 28px;
+}
+
+.phone-register-box h2 {
+    color: #34263E;
+    margin-bottom: 12px;
+}
+
+.phone-register-box p {
+    color: #655570;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.phone-input-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.phone-input-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #34263E;
+}
+
+.phone-input-group input {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #DDD3E8;
+    border-radius: 14px;
+    background: #F8F5FC;
+    font-size: 16px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.phone-input-group input:focus {
+    border-color: #B59AD9;
+    box-shadow: 0 0 0 3px rgba(181, 154, 217, 0.2);
+}
+
+.phone-register-box .btn-submit-sms {
+    width: 100%;
+}

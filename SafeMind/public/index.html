@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeMind - Login</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+    <main class="auth-container">
+        <h1 class="logo-title">SafeMind</h1>
+
+        <form id="login-form" class="auth-form" novalidate>
+            <div class="input-group">
+                <input 
+                    type="email" 
+                    id="login-email" 
+                    class="input-field" 
+                    placeholder="Login" 
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <input 
+                    type="password" 
+                    id="login-password" 
+                    class="input-field" 
+                    placeholder="Password" 
+                    autocomplete="current-password"
+                    required
+                >
+                <button type="button" class="btn-toggle-password" aria-label="Alternar visualização da senha">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                </button>
+            </div>
+
+            <a href="forgot.html" class="forgot-password">Forgot Password?</a>
+
+            <button type="submit" class="action-btn">Sign In</button>
+        </form>
+
+        <div class="switch-auth">
+            <a href="register.html" class="switch-auth-link">Create Your Account</a>
+        </div>
+
+        <section class="social-section">
+            <p class="social-text">or</p>
+            <button type="button" class="btn-google" data-provider="google" aria-label="Continue with Google">
+                <svg class="google-icon-svg" viewBox="0 0 24 24" width="22" height="22">
+                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
+                    <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+                </svg>
+                <span>Continue with Google</span>
+            </button>
+        </section>
+    </main>
+
+    <script src="js/auth.js"></script>
+
+    <!-- Firebase: Login com email/senha e Google -->
+    <script type="module">
+        import { loginWithEmail, loginWithGoogle } from './js/auth-firebase.js';
+
+        // ── Login com email/senha ──
+        const loginForm = document.getElementById('login-form');
+        if (loginForm) {
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email    = document.getElementById('login-email').value.trim();
+                const password = document.getElementById('login-password').value.trim();
+
+                if (!email) { alert('Por favor, informe seu e-mail.'); return; }
+                if (!password) { alert('Por favor, informe sua senha.'); return; }
+
+                loginWithEmail(email, password);
+            });
+        }
+
+        // ── Login com Google ──
+        const googleBtn = document.querySelector('[data-provider="google"]');
+        if (googleBtn) {
+            googleBtn.addEventListener('click', () => loginWithGoogle());
+        }
+    </script>
+
+    <script src="js/validation.js"></script>
+</body>
+</html>

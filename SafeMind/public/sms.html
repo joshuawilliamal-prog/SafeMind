@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeMind - SMS Verification</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/sms.css">
+</head>
+<body>
+
+    <main class="auth-container sms-layout">
+
+        <header class="sms-header">
+            <button
+                type="button"
+                class="back-btn"
+                onclick="navigateTo('index.html')"
+                aria-label="Voltar para a tela de login">
+                ❮
+            </button>
+        </header>
+
+        <!-- BOX DE CADASTRO DO TELEFONE -->
+        <section class="sms-card phone-register-box" id="phone-register-box">
+
+            <div class="phone-register-header">
+                <h2>Verificação de segurança</h2>
+
+                <p>
+                    Para proteger sua conta, precisamos que você
+                    cadastre seu número de celular.
+                </p>
+            </div>
+
+            <div class="phone-input-group">
+                <label for="phone-number">Número de celular</label>
+
+                <input
+                    type="tel"
+                    id="phone-number"
+                    placeholder="+55 (11) 99999-9999"
+                    autocomplete="tel"
+                    inputmode="tel"
+                >
+            </div>
+
+            <button
+                type="button"
+                id="send-phone-code"
+                class="btn-submit-sms">
+                Enviar código SMS
+            </button>
+
+            <p class="phone-register-info">
+                Seu número será utilizado para autenticação
+                e segurança da sua conta.
+            </p>
+
+        </section>
+
+        <!-- ÁREA DE VERIFICAÇÃO SMS -->
+        <div id="sms-verification-area" style="display: none;">
+
+            <header class="sms-title-box">
+                <h2>SMS Verification</h2>
+            </header>
+
+            <!-- Instruções -->
+            <section class="sms-card instruction-card">
+                <p>
+                    For your security, we sent a 6-digit
+                    verification code to your mobile number.
+                </p>
+            </section>
+
+            <!-- Código e reenvio -->
+            <section class="sms-card inputs-card">
+
+                <form id="sms-form" autocomplete="off">
+
+                    <div
+                        class="digit-container"
+                        role="group"
+                        aria-label="Enter 6-digit verification code">
+
+                        <input type="text" class="sms-digit" maxlength="1"
+                            pattern="[0-9]*" inputmode="numeric" required autofocus>
+
+                        <input type="text" class="sms-digit" maxlength="1"
+                            pattern="[0-9]*" inputmode="numeric" required>
+
+                        <input type="text" class="sms-digit" maxlength="1"
+                            pattern="[0-9]*" inputmode="numeric" required>
+
+                        <input type="text" class="sms-digit" maxlength="1"
+                            pattern="[0-9]*" inputmode="numeric" required>
+
+                        <input type="text" class="sms-digit" maxlength="1"
+                            pattern="[0-9]*" inputmode="numeric" required>
+
+                        <input type="text" class="sms-digit" maxlength="1"
+                            pattern="[0-9]*" inputmode="numeric" required>
+
+                    </div>
+
+                    <div class="resend-container">
+                        <p>
+                            Didn't get the code?
+
+                            <button
+                                type="button"
+                                id="resend-btn"
+                                class="resend-link">
+                                Resend code
+                            </button>
+                        </p>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Confirmar código -->
+            <button
+                type="submit"
+                form="sms-form"
+                class="btn-submit-sms"
+                id="btn-submit-sms">
+                Submit
+            </button>
+
+        </div>
+
+        <!-- reCAPTCHA do Firebase -->
+        <div id="recaptcha-container"></div>
+
+        <!-- Toast -->
+        <div id="sms-toast" class="popup-toast"></div>
+
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script type="module" src="js/sms.js"></script>
+
+</body>
+</html>

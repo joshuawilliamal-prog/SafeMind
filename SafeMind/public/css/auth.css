@@ -1,0 +1,833 @@
+.auth-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.auth-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #3b2d43;
+    cursor: pointer;
+    padding: 5px;
+    font-weight: bold;
+    transition: transform 0.2s ease;
+}
+
+.back-btn:hover {
+    transform: translateX(-3px);
+}
+
+
+.logo-title {
+    font-family: 'Railey', cursive, sans-serif;
+    font-size: 68px;
+    color: #3b2d43;
+    text-align: center;
+    margin: 30px 0 25px 0;
+    font-weight: normal;
+    text-shadow: 4px 4px 0px rgba(0, 0, 0, 0.35);
+}
+
+.page-title {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: #2b1f33;
+    text-align: center;
+    margin: 20px 0 35px 0;
+    text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.2);
+}
+
+.auth-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.input-group {
+    position: relative;
+    width: 100%;
+}
+
+.input-field {
+    width: 100%;
+    height: 60px;
+    padding: 0 30px;
+    border-radius: 50px;
+    border: none;
+    background-color: #f7f3fd;
+    font-size: 18px;
+    font-weight: 700;
+    color: #3b2d43;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+    outline: none;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+.input-field::placeholder {
+    color: #5c486a;
+    font-weight: 700;
+    opacity: 0.8;
+}
+
+.input-field:focus {
+    background-color: #ffffff;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+.btn-toggle-password {
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #33233c;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-toggle-password svg {
+    width: 26px;
+    height: 26px;
+    opacity: 0.9;
+}
+
+.forgot-password {
+    align-self: flex-end;
+    margin-top: -10px;
+    margin-bottom: 5px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #3d2c49;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+.action-btn {
+    width: 100%;
+    height: 58px;
+    border-radius: 18px; 
+    border: none;
+    background-color: #b19cd9; 
+    color: #2b1c35;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s ease;
+    margin-top: 15px;
+}
+
+.action-btn:hover {
+    background-color: #a38bc9;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+.switch-auth {
+    margin-top: 35px;
+    text-align: center;
+}
+
+.switch-auth-link {
+    font-size: 16px;
+    font-weight: 800;
+    color: #2b1f33;
+    text-decoration: none;
+}
+
+.switch-auth-link:hover {
+    text-decoration: underline;
+}
+
+.social-section {
+    width: 100%;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.social-text {
+    font-size: 14px;
+    font-weight: 700;
+    color: #2b1f33;
+    margin-bottom: 18px;
+}
+
+.social-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+}
+
+.social-btn {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px; 
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.35); 
+    transition: all 0.2s ease;
+    padding: 0;
+    overflow: hidden;
+}
+
+.social-btn:hover {
+    background: #f8f5fd;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 22px rgba(0, 0, 0, 0.4);
+}
+
+.social-btn img {
+    width: 55%;
+    height: 55%;
+    object-fit: contain;
+    display: block;
+}
+
+.social-btn {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    border: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.35);
+    padding: 0;
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+
+.social-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 22px rgba(0, 0, 0, 0.4);
+}
+
+.social-btn:active {
+    transform: translateY(1px);
+}
+
+.social-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: inherit;
+}
+
+.action-btn {
+    width: 80%; 
+    align-self: center;
+    height: 54px;
+    border-radius: 18px;
+    border: none;
+    background-color: #b19cd9;
+    color: #2b1c35;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s ease;
+    margin-top: 15px;
+}
+
+.sms-title-card, .sms-info-card, .sms-code-card {
+    background-color: #ffffff;
+    width: 100%;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+.sms-title-card {
+    padding: 12px 20px;
+    width: auto; 
+    margin-bottom: 35px;
+}
+
+.sms-main-title {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: #000000;
+    text-align: center;
+}
+
+.sms-info-card p {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #1e1e1e;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.sms-inputs-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.code-field {
+    width: 50px;
+    height: 55px;
+    border-radius: 10px;
+    border: 1px solid #dcd7eb;
+    background-color: #eef0f4;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: #000000;
+    outline: none;
+}
+
+.code-field:focus {
+    border-color: #ab95c8;
+    background-color: #ffffff;
+    box-shadow: 0 0 8px rgba(171, 149, 200, 0.4);
+}
+
+.resend-text {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    color: #000000;
+    text-align: center;
+}
+
+.resend-link {
+    font-weight: 800;
+    color: #000000;
+    text-decoration: none;
+}
+
+.resend-link:hover {
+    text-decoration: underline;
+}
+
+.btn-submit-sms {
+    background-color: #f7b754 !important;
+    color: #1e122b !important;
+}
+
+.btn-submit-sms:hover {
+    background-color: #e5a43f !important;
+}
+
+   .auth-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.auth-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #3b2d43;
+    cursor: pointer;
+    padding: 5px;
+    font-weight: bold;
+    transition: transform 0.2s ease;
+}
+
+.back-btn:hover {
+    transform: translateX(-3px);
+}
+
+.logo-title {
+    font-family: 'Railey', cursive, sans-serif;
+    font-size: 68px;
+    color: #3b2d43;
+    text-align: center;
+    margin: 30px 0 25px 0;
+    font-weight: normal;
+    text-shadow: 4px 4px 0px rgba(0, 0, 0, 0.35);
+}
+
+.page-title {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: #2b1f33;
+    text-align: center;
+    margin: 20px 0 35px 0;
+    text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.2);
+}
+
+.auth-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.input-group {
+    position: relative;
+    width: 100%;
+}
+
+.input-field {
+    width: 100%;
+    height: 60px;
+    padding: 0 30px;
+    border-radius: 50px;
+    border: none;
+    background-color: #f7f3fd;
+    font-size: 18px;
+    font-weight: 700;
+    color: #3b2d43;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+    outline: none;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+.input-field::placeholder {
+    color: #5c486a;
+    font-weight: 700;
+    opacity: 0.8;
+}
+
+.input-field:focus {
+    background-color: #ffffff;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+.btn-toggle-password {
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #33233c;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-toggle-password svg {
+    width: 26px;
+    height: 26px;
+    opacity: 0.9;
+}
+
+.forgot-password {
+    align-self: flex-end;
+    margin-top: -10px;
+    margin-bottom: 5px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #3d2c49;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+.action-btn {
+    width: 80%;
+    height: 54px;
+    border-radius: 18px;
+    border: none;
+    background-color: #b19cd9;
+    color: #2b1c35;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s ease;
+    margin-top: 15px;
+    align-self: center;
+}
+
+.action-btn:hover {
+    background-color: #a38bc9;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+.switch-auth {
+    margin-top: 35px;
+    text-align: center;
+}
+
+.switch-auth-link {
+    font-size: 16px;
+    font-weight: 800;
+    color: #2b1f33;
+    text-decoration: none;
+}
+
+.switch-auth-link:hover {
+    text-decoration: underline;
+}
+
+.social-section {
+    width: 100%;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.social-text {
+    font-size: 14px;
+    font-weight: 700;
+    color: #2b1f33;
+    margin-bottom: 14px;
+}
+
+.btn-google {
+    width: 100%;
+    height: 56px;
+    border-radius: 50px;
+    border: 1.5px solid #231f20;
+    background-color: #f6f1fc;
+    color: #2d2633;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+    transition: all 0.2s ease;
+    padding: 0 20px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.btn-google:hover {
+    background-color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+}
+
+.btn-google:active {
+    transform: translateY(1px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.google-icon-svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.social-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: inherit;
+}
+
+.sms-title-card, .sms-info-card, .sms-code-card {
+    background-color: #fafafa;
+    width: 100%;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+.sms-title-card {
+    padding: 12px 20px;
+    width: auto;
+    margin-bottom: 35px;
+}
+
+.sms-main-title {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: #000000;
+    text-align: center;
+}
+
+.sms-info-card p {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #1e1e1e;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.sms-inputs-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.code-field {
+    width: 50px;
+    height: 55px;
+    border-radius: 10px;
+    border: 1px solid #4f2abd;
+    background-color: #eef0f4;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: #000000;
+    outline: none;
+}
+
+.code-field:focus {
+    border-color: #ab95c8;
+    background-color: #ffffff;
+    box-shadow: 0 0 8px rgba(171, 149, 200, 0.4);
+}
+
+.resend-text {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    color: #000000;
+    text-align: center;
+}
+
+.resend-link {
+    font-weight: 800;
+    color: #000000;
+    text-decoration: none;
+}
+
+.resend-link:hover {
+    text-decoration: underline;
+}
+
+.btn-submit-sms {
+    background-color: #f7b754 !important;
+    color: #1e122b !important;
+}
+
+.btn-submit-sms:hover {
+    background-color: #6c5838 !important;
+}
+
+.input-field::-ms-reveal {
+    display: none;
+}
+
+.input-field::-ms-clear {
+    display: none;
+}
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
+.popup-toast {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%, 15px);
+    background-color: #2b1f33;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 12px;
+    text-align: center;
+    width: 75%;
+    box-sizing: border-box;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.25s ease;
+}
+
+.popup-toast.visivel {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+/* ==========================================
+   ESTILOS EXCLUSIVOS DA TELA DE SMS (FIDELIDADE MÁXIMA)
+   ========================================== */
+
+/* Caixa de título superior com fundo cinza-claro azulado */
+.sms-title-box {
+    background-color: #e4e6f1; /* Cor de fundo idêntica ao bloco da imagem */
+    padding: 14px 45px;
+    border-radius: 10px;
+    margin-top: 50px;
+    margin-bottom: 30px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.sms-title-box h2 {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 700;
+    color: #000000;
+    font-size: 1.65rem;
+    letter-spacing: -0.5px;
+}
+
+/* Cards brancos flutuantes com cantos suaves e sombra profunda projetada para baixo */
+.sms-card {
+    background-color: #ffffff;
+    width: 100%;
+    border-radius: 20px; /* Cantos arredondados expressivos do layout */
+    padding: 28px 24px;
+    box-shadow: 0px 12px 24px rgba(0, 0, 0, 0.16); /* Sombra difusa idêntica ao design */
+    margin-bottom: 25px;
+}
+
+/* Texto de instrução do primeiro card */
+.instruction-card p {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.95rem;
+    color: #1a1a1a;
+    text-align: center;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+/* Destaca o texto do telefone e sufixo */
+.phone-highlight {
+    font-weight: 600;
+    color: #000000;
+}
+
+/* Container que distribui os 5 quadradinhos simetricamente */
+.digit-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 5px;
+    margin-bottom: 25px;
+}
+
+/* Os quadradinhos individuais cinzas com bordas arredondadas e suaves */
+.sms-digit {
+    width: 54px;
+    height: 56px;
+    background-color: #ebedf3; /* Tom cinza suave extraído da sua imagem */
+    border: 1px solid #ccd1d9;
+    border-radius: 12px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #222222;
+    text-align: center;
+    outline: none;
+    font-family: 'Open Sans', sans-serif;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+/* Efeito visual quando o usuário clica ou digita dentro do quadradinho */
+.sms-digit:focus {
+    border-color: #a496ca;
+    background-color: #ffffff;
+}
+
+/* Alinhamento do texto e link de reenvio */
+.resend-container {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.resend-container p {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1.05rem;
+    color: #000000;
+    font-weight: 500;
+}
+
+/* Transforma o botão HTML em um link em negrito perfeito colado ao texto */
+.resend-link {
+    background: none;
+    border: none;
+    padding: 0;
+    margin-left: 4px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1.05rem;
+    color: #000000;
+    font-weight: 800; /* Super negrito exatamente como "Resend code" na imagem */
+    cursor: pointer;
+    outline: none;
+    display: inline;
+}
+
+.resend-link:hover {
+    text-decoration: underline;
+}
+
+/* Estado desabilitado do botão quando o cronômetro estiver ativo */
+.resend-link:disabled {
+    color: #777777;
+    font-weight: 600;
+    cursor: not-allowed;
+    text-decoration: none !important;
+}
+
+/* Botão Submit Amarelo/Laranja arredondado suave com sombra inferior */
+.btn-submit-sms {
+    width: 100%;
+    font-family: 'Open Sans', sans-serif;
+    padding: 16px;
+    border-radius: 15px; /* Bordas ligeiramente suavizadas */
+    border: none;
+    background-color: #ffbc57; /* Cor extraída milimetricamente do botão original */
+    color: #221b0e;
+    font-size: 1.35rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-submit-sms:hover {
+    background-color: #e6a647;
+}
+
+.btn-submit-sms:active {
+    transform: scale(0.98); /* Feedback de clique sutil */
+    }

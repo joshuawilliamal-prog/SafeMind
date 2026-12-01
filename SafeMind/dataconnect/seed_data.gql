@@ -1,0 +1,82 @@
+mutation CreateSeedData @transaction {
+  user_insertMany(data: [
+    {
+      id: "777e8400-e29b-41d4-a716-446655440001",
+      email: "dr.alice@hospital.com",
+      role: "professional",
+      name: "Alice Smith"
+    },
+    {
+      id: "777e8400-e29b-41d4-a716-446655440002",
+      email: "bob.patient@example.com",
+      role: "patient",
+      name: "Bob Jones"
+    },
+    {
+      id: "777e8400-e29b-41d4-a716-446655440003",
+      email: "carol.therapist@clinic.com",
+      role: "professional",
+      name: "Carol White"
+    }
+  ])
+  professionalProfile_insertMany(data: [
+    {
+      id: "888e8400-e29b-41d4-a716-446655440001",
+      userId: "777e8400-e29b-41d4-a716-446655440001",
+      licenseNumber: "LIC-001",
+      hourlyRate: 150.0
+    },
+    {
+      id: "888e8400-e29b-41d4-a716-446655440002",
+      userId: "777e8400-e29b-41d4-a716-446655440003",
+      licenseNumber: "LIC-002",
+      hourlyRate: 120.0
+    }
+  ])
+  appointment_insertMany(data: [
+    {
+      id: "999e8400-e29b-41d4-a716-446655440001",
+      patientId: "777e8400-e29b-41d4-a716-446655440002",
+      professionalId: "777e8400-e29b-41d4-a716-446655440001",
+      dateTime: "2023-10-27T10:00:00Z",
+      status: "scheduled"
+    },
+    {
+      id: "999e8400-e29b-41d4-a716-446655440002",
+      patientId: "777e8400-e29b-41d4-a716-446655440002",
+      professionalId: "777e8400-e29b-41d4-a716-446655440003",
+      dateTime: "2023-10-28T14:00:00Z",
+      status: "completed"
+    }
+  ])
+  sessionNote_insertMany(data: [
+    {
+      id: "555e8400-e29b-41d4-a716-446655440001",
+      appointmentId: "999e8400-e29b-41d4-a716-446655440002",
+      professionalId: "777e8400-e29b-41d4-a716-446655440003",
+      content: "Patient reported improved sleep quality."
+    }
+  ])
+  journalEntry_insertMany(data: [
+    {
+      id: "666e8400-e29b-41d4-a716-446655440001",
+      userId: "777e8400-e29b-41d4-a716-446655440002",
+      moodScore: 8,
+      content: "Feeling optimistic today."
+    }
+  ])
+  resource_insertMany(data: [
+    {
+      id: "444e8400-e29b-41d4-a716-446655440001",
+      title: "Meditation 101",
+      contentType: "Video",
+      contentUrl: "https://example.com/meditation"
+    },
+    {
+      id: "444e8400-e29b-41d4-a716-446655440002",
+      title: "Anxiety Management Guide",
+      contentType: "PDF",
+      contentUrl: "https://example.com/anxiety"
+    }
+  ])
+}
