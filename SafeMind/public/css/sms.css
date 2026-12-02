@@ -273,3 +273,307 @@
 .phone-register-box .btn-submit-sms {
     width: 100%;
 }
+
+.sms-layout {
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 18px 24px 28px;
+}
+
+.sms-header {
+    margin-bottom: 12px;
+}
+
+.phone-register-box {
+    max-width: 366px;
+    padding: 28px;
+}
+
+.phone-register-header h1 {
+    margin: 0 0 12px;
+    color: #34263e;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.phone-register-header p {
+    margin: 0 0 24px;
+    color: #655570;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.phone-input-group {
+    gap: 0;
+    margin-bottom: 18px;
+}
+
+.phone-parts {
+    display: grid;
+    grid-template-columns: minmax(72px, .7fr) minmax(0, 2fr);
+    gap: 10px;
+}
+
+.phone-field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.phone-field > label {
+    color: #34263e;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.phone-field > input,
+.phone-field > select {
+    width: 100%;
+    height: 52px;
+    border: 1px solid #ddd3e8;
+    border-radius: 14px;
+    background: #f8f5fc;
+    color: #211c27;
+    font-size: 16px;
+}
+
+.phone-field > input {
+    padding: 0 13px;
+}
+
+.phone-field > select {
+    padding: 0 13px;
+    cursor: pointer;
+}
+
+.phone-field > input:focus,
+.phone-field > select:focus {
+    border-color: #9d7bb0;
+    box-shadow: 0 0 0 3px rgba(157, 123, 176, .2);
+}
+
+.phone-error {
+    margin: 8px 0 0 !important;
+    color: #a4262c !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+}
+
+.phone-field [aria-invalid="true"] {
+    border-color: #a4262c;
+}
+
+.phone-country-field {
+    margin-bottom: 12px;
+}
+
+.phone-register-box .btn-submit-sms {
+    margin-top: 0;
+}
+
+.phone-register-info {
+    margin: 8px 0 0 !important;
+    color: #655570;
+    font-size: 13px;
+    line-height: 1.55;
+    text-align: center;
+}
+
+.local-sms-note {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 366px;
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border: 1px solid #e8cf91;
+    border-radius: 12px;
+    background: #fff8e8;
+    color: #5b4514;
+    font-size: 13px;
+    line-height: 1.55;
+    text-align: left;
+}
+
+.local-sms-note[hidden] {
+    display: none !important;
+}
+
+#sms-verification-area {
+    width: 100%;
+    max-width: 366px;
+}
+
+#sms-verification-area[hidden],
+#sms-code-step[hidden],
+.sms-success-state[hidden] {
+    display: none !important;
+}
+
+.sms-title-box {
+    margin-top: 0;
+    padding: 14px 20px;
+}
+
+.sms-title-box h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.instruction-card p {
+    margin: 0;
+    line-height: 1.55;
+}
+
+.inputs-card {
+    padding: 25px 14px 20px;
+}
+
+.digit-container {
+    gap: 5px;
+    margin-bottom: 20px;
+}
+
+.sms-digit {
+    width: 44px;
+    height: 50px;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 48px;
+    border-radius: 10px;
+}
+
+.sms-digit:focus {
+    transform: none;
+}
+
+.resend-container {
+    margin-bottom: 0;
+}
+
+.resend-container p {
+    flex-wrap: wrap;
+    font-size: 14px;
+    gap: 5px;
+}
+
+.resend-link {
+    font-size: 14px;
+    color: #62446f;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.btn-submit-sms:disabled {
+    cursor: wait;
+    opacity: .7;
+    transform: none;
+}
+
+.sms-success-state {
+    display: flex;
+    min-height: 350px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 24px;
+    border-radius: 24px;
+    background: #ffffff;
+    text-align: center;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .14);
+}
+
+.sms-success-animation {
+    display: grid;
+    width: 104px;
+    height: 104px;
+    place-items: center;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    background: #e8f5ed;
+}
+
+.sms-success-fallback {
+    width: 72px;
+    height: 72px;
+    overflow: visible;
+}
+
+.sms-success-fallback path {
+    fill: none;
+    stroke: #32875a;
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 5;
+    animation: draw-success-check .65s ease-out .12s forwards;
+}
+
+.sms-check-root {
+    display: grid;
+    place-items: center;
+}
+
+.sms-success-icon,
+.sms-success-icon svg {
+    display: block;
+    width: 72px;
+    height: 72px;
+}
+
+.sms-success-state h2 {
+    margin: 0 0 8px;
+    color: #34263e;
+    font-size: 23px;
+}
+
+.sms-success-state p {
+    margin: 0;
+    color: #655570;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.sms-success-state .success-redirect-note {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+@keyframes draw-success-check {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@media (max-width: 360px) {
+    .sms-layout {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    .phone-register-box {
+        padding: 24px 20px;
+    }
+
+    .inputs-card {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .digit-container {
+        gap: 4px;
+    }
+
+    .sms-digit {
+        height: 46px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sms-success-fallback path {
+        stroke-dashoffset: 0;
+        animation: none;
+    }
+}

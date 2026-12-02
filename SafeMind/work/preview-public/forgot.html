@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeMind - Account Recovery</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/sms.css">
+    <link rel="stylesheet" href="css/mobile-shell.css">
+</head>
+<body>
+
+    <main class="auth-container">
+        <header class="auth-header" style="margin-bottom: 20px;">
+            <a href="index.html" class="back-btn" style="text-decoration: none;" aria-label="Voltar para o Login">
+                ❮
+            </a>
+        </header>
+
+        <div class="sms-title-card" style="margin-bottom: 25px;">
+            <h2 class="sms-main-title" id="titulo-pagina">Forgot Password</h2>
+        </div>
+
+        <div class="sms-info-card" style="margin-bottom: 25px; width: 100%;">
+            <p id="subtitulo-pagina" style="margin: 0;">Enter your email address below to recover your account.</p>
+        </div>
+
+        <div class="sms-code-card" style="width: 100%;">
+            
+            <div id="container-etapa1" style="display: flex; flex-direction: column; width: 100%; gap: 15px;">
+                <div class="input-group">
+                    <input type="email" id="email-recuperacao" placeholder="Email" class="input-field" required>
+                </div>
+                
+                <button type="button" class="action-btn" onclick="proximaEtapaEmail()" style="width: 100%; margin-top: 5px;">Send Reset Link</button>
+                
+                <p style="font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 700; color: #2b1f33; text-align: center; margin: 15px 0 0 0;">
+                    Or prefer to verify via text? <a href="#" class="resend-link" style="text-decoration: underline;" onclick="recuperarPorSMS(event)">Verify with SMS</a>
+                </p>
+            </div>
+
+            <form id="form-redefinicao-email" onsubmit="finalizarRedefinicao(event)" style="display: none; flex-direction: column; width: 100%; gap: 15px;">
+                <div class="input-group">
+                    <input type="password" id="nova-senha" placeholder="New Password" class="input-field" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="confirma-senha" placeholder="Confirm New Password" class="input-field" required>
+                </div>
+                <button type="submit" class="action-btn" style="width: 100%; margin-top: 5px;">Reset Password</button>
+            </form>
+
+        </div>
+
+        <div class="switch-auth" style="margin-top: 35px;">
+            <a href="index.html" class="switch-auth-link">Back to Sign In</a>
+        </div>
+
+        <!-- Pop-up flutuante (Toast) -->
+        <div id="toast-forgot" class="popup-toast">
+            Reset code sent! Check your inbox.
+        </div>
+    </main>
+
+    <script type="module">
+        import { sendPasswordReset } from './js/auth-firebase.js';
+
+        function dispararToast(mensagem, ehErro = false) {
+            const popup = document.getElementById('toast-forgot');
+            popup.innerText = mensagem;
+            popup.style.backgroundColor = ehErro ? "#ff5722" : "#2b1f33";
+            popup.classList.add('visivel');
+            setTimeout(() => popup.classList.remove('visivel'), 2500);
+        }
+
+        // Envia e-mail de redefinição REAL via Firebase
+        async function proximaEtapaEmail() {
+            const email = document.getElementById('email-recuperacao').value.trim();
+
+            if (!email || !email.includes('@')) {
+                dispararToast("Por favor, insira um e-mail válido!", true);
+                return;
+            }
+
+            const btn = document.querySelector('[onclick="proximaEtapaEmail()"]');
+            if (btn) { btn.disabled = true; btn.textContent = 'Enviando...'; }
+
+            const sucesso = await sendPasswordReset(email);
+
+            if (btn) { btn.disabled = false; btn.textContent = 'Send Reset Link'; }
+
+            if (sucesso) {
+                dispararToast("Link enviado! Verifique seu e-mail.");
+                // Aguarda o toast e redireciona para login
+                setTimeout(() => { window.location.href = "index.html"; }, 3000);
+            }
+        }
+
+        function recuperarPorSMS(event) {
+            event.preventDefault();
+            dispararToast("Redirecionando para verificação SMS...");
+            setTimeout(() => { window.location.href = "sms.html"; }, 1500);
+        }
+
+        // Expõe funções para os atributos onclick no HTML
+        window.proximaEtapaEmail = proximaEtapaEmail;
+        window.recuperarPorSMS   = recuperarPorSMS;
+    </script>
+</body>
+</html>

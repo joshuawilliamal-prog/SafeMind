@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f4f6">
+    <title>Agende sua Terapia | SafeMind</title>
+    <link rel="stylesheet" href="css/agendar.css">
+    <link rel="stylesheet" href="css/mobile-shell.css">
+</head>
+<body>
+    <main class="therapy-page">
+        <header class="therapy-header">
+            <a class="back-link" href="dashboard.html" aria-label="Voltar ao início">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </a>
+            <div class="heading-copy">
+                <p class="eyebrow">CUIDADO PERTO DE VOCÊ</p>
+                <h1>Agende sua Terapia</h1>
+                <p class="subtitle">Encontre um psicólogo na sua região.</p>
+            </div>
+        </header>
+
+        <section class="map-section" aria-labelledby="map-title">
+            <div class="section-heading">
+                <div>
+                    <h2 id="map-title">Psicólogos por perto</h2>
+                    <p class="location-label">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                        Cidade Tiradentes, SP
+                    </p>
+                </div>
+                <span class="map-count">4 profissionais</span>
+            </div>
+
+            <div class="map-illustration" role="group" aria-label="Mapa ilustrativo. Selecione um marcador para escolher o psicólogo.">
+                <svg class="map-roads" viewBox="0 0 600 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <rect width="600" height="250" fill="#f1f0eb"/>
+                    <path d="M-20 39 85 77 176 48 260 93 340 48 430 84 620 30M-20 190 90 151 175 194 260 149 355 201 450 160 620 205M70-20l24 290M190-20l-8 290M320-20l30 290M470-20l-16 290" fill="none" stroke="#fff" stroke-width="24"/>
+                    <path d="M-20 39 85 77 176 48 260 93 340 48 430 84 620 30M-20 190 90 151 175 194 260 149 355 201 450 160 620 205M70-20l24 290M190-20l-8 290M320-20l30 290M470-20l-16 290" fill="none" stroke="#deddd7" stroke-width="2"/>
+                    <path d="M-10 115 120 126 222 108 350 126 473 112 610 129" fill="none" stroke="#d8e6d3" stroke-width="14"/>
+                    <path d="M80 82 156 112 235 123 310 112 390 99 489 105" fill="none" stroke="#9a7bc1" stroke-width="3" stroke-dasharray="7 7"/>
+                    <g fill="#e2e8de">
+                        <rect x="118" y="12" width="48" height="24" rx="4"/><rect x="220" y="207" width="62" height="25" rx="4"/>
+                        <rect x="385" y="173" width="45" height="28" rx="4"/><rect x="502" y="61" width="54" height="24" rx="4"/>
+                    </g>
+                    <g fill="#b5b4ac" font-family="Arial, sans-serif" font-size="9">
+                        <text x="114" y="10">JARDIM SÃO PAULO</text><text x="396" y="168">CENTRO</text>
+                    </g>
+                </svg>
+                <span class="map-pin home-pin" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>
+                </span>
+                <button class="map-pin psychologist-pin" type="button" data-psychologist="matheus" style="--pin-x: 81%; --pin-y: 28%;" aria-label="Selecionar Matheus, a 2,4 km">
+                    <span>2,4 km</span>
+                </button>
+                <button class="map-pin psychologist-pin" type="button" data-psychologist="fabiana" style="--pin-x: 65%; --pin-y: 67%;" aria-label="Selecionar Fabiana, a 3,1 km">
+                    <span>3,1 km</span>
+                </button>
+                <button class="map-pin psychologist-pin" type="button" data-psychologist="silvio" style="--pin-x: 27%; --pin-y: 34%;" aria-label="Selecionar Silvio, a 4,6 km">
+                    <span>4,6 km</span>
+                </button>
+                <button class="map-pin psychologist-pin" type="button" data-psychologist="marcela" style="--pin-x: 38%; --pin-y: 75%;" aria-label="Selecionar Marcela, a 5,2 km">
+                    <span>5,2 km</span>
+                </button>
+            </div>
+            <p class="map-note">Distâncias aproximadas da sua casa · mapa ilustrativo</p>
+        </section>
+
+        <section class="professionals-section" aria-labelledby="professionals-title">
+            <div class="section-heading professionals-heading">
+                <div>
+                    <h2 id="professionals-title">Escolha seu psicólogo</h2>
+                    <p class="section-description">Toque em um perfil para ver no mapa.</p>
+                </div>
+                <span class="sort-label">Mais próximos</span>
+            </div>
+
+            <div class="professional-list" id="professional-list" aria-label="Psicólogos disponíveis">
+                <button class="professional-card is-selected" type="button" data-psychologist="matheus" aria-pressed="true">
+                    <span class="avatar avatar-matheus" aria-hidden="true">M</span>
+                    <span class="professional-info">
+                        <span class="professional-name">Psicólogo Matheus</span>
+                        <span class="professional-specialty">Terapia cognitivo-comportamental</span>
+                        <span class="professional-rating"><span class="stars" aria-hidden="true">★★★★★</span> <strong>4,9</strong> <span class="review-count">(128 avaliações)</span></span>
+                        <span class="professional-meta"><span class="distance">2,4 km de você</span><strong class="price">R$ 120 <small>/ sessão</small></strong></span>
+                    </span>
+                    <span class="selected-mark" aria-hidden="true">✓</span>
+                </button>
+
+                <button class="professional-card" type="button" data-psychologist="fabiana" aria-pressed="false">
+                    <span class="avatar avatar-fabiana" aria-hidden="true">F</span>
+                    <span class="professional-info">
+                        <span class="professional-name">Psicóloga Fabiana</span>
+                        <span class="professional-specialty">Ansiedade e autoestima</span>
+                        <span class="professional-rating"><span class="stars" aria-hidden="true">★★★★★</span> <strong>4,9</strong> <span class="review-count">(96 avaliações)</span></span>
+                        <span class="professional-meta"><span class="distance">3,1 km de você</span><strong class="price">R$ 140 <small>/ sessão</small></strong></span>
+                    </span>
+                    <span class="selected-mark" aria-hidden="true">✓</span>
+                </button>
+
+                <button class="professional-card" type="button" data-psychologist="silvio" aria-pressed="false">
+                    <span class="avatar avatar-silvio" aria-hidden="true">S</span>
+                    <span class="professional-info">
+                        <span class="professional-name">Psicólogo Silvio</span>
+                        <span class="professional-specialty">Terapia familiar e de casal</span>
+                        <span class="professional-rating"><span class="stars" aria-hidden="true">★★★★★</span> <strong>4,8</strong> <span class="review-count">(74 avaliações)</span></span>
+                        <span class="professional-meta"><span class="distance">4,6 km de você</span><strong class="price">R$ 110 <small>/ sessão</small></strong></span>
+                    </span>
+                    <span class="selected-mark" aria-hidden="true">✓</span>
+                </button>
+
+                <button class="professional-card" type="button" data-psychologist="marcela" aria-pressed="false">
+                    <span class="avatar avatar-marcela" aria-hidden="true">M</span>
+                    <span class="professional-info">
+                        <span class="professional-name">Psicóloga Marcela</span>
+                        <span class="professional-specialty">Estresse e desenvolvimento pessoal</span>
+                        <span class="professional-rating"><span class="stars" aria-hidden="true">★★★★★</span> <strong>4,9</strong> <span class="review-count">(112 avaliações)</span></span>
+                        <span class="professional-meta"><span class="distance">5,2 km de você</span><strong class="price">R$ 130 <small>/ sessão</small></strong></span>
+                    </span>
+                    <span class="selected-mark" aria-hidden="true">✓</span>
+                </button>
+            </div>
+            <p class="demo-note">Perfis, valores e distâncias demonstrativos.</p>
+            <p class="selection-status" id="selection-status" aria-live="polite">Matheus selecionado. Escolha um perfil para comparar.</p>
+        </section>
+
+        <nav class="bottom-nav" aria-label="Navegação principal">
+            <a href="dashboard.html" class="nav-item" aria-label="Início">
+                <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>
+                <span class="nav-text">Início</span>
+            </a>
+            <a href="agendar.html" class="nav-item nav-item-center active" aria-current="page" aria-label="Agende sua Terapia">
+                <span class="nav-center-icon">
+                    <svg class="nav-icon brain-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5a3 3 0 0 0-5.8 1.1 3.2 3.2 0 0 0-1.6 5.8 3.1 3.1 0 0 0 .7 5.9A3 3 0 0 0 12 19.5Zm0 0a3 3 0 0 1 5.8 1.1 3.2 3.2 0 0 1 1.6 5.8 3.1 3.1 0 0 1-.7 5.9 3 3 0 0 1-5.7 2.2ZM12 4v16M7.5 8.5a2.5 2.5 0 0 0 2.5 2.5m6.5-2.5A2.5 2.5 0 0 1 14 11m-7 3a2.5 2.5 0 0 1 3 2m7-2a2.5 2.5 0 0 0-3 2"/></svg>
+                </span>
+                <span class="nav-text">Terapia</span>
+            </a>
+            <a href="perfil.html" class="nav-item" aria-label="Perfil">
+                <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg>
+                <span class="nav-text">Perfil</span>
+            </a>
+        </nav>
+    </main>
+    <script src="js/nav-animation.js"></script>
+    <script src="js/agendar.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f0f8">
+    <meta name="description" content="Um espaço tranquilo para fazer uma pausa e acompanhar uma meditação guiada no seu próprio ritmo.">
+    <title>Meditação guiada | SafeMind</title>
+    <link rel="stylesheet" href="css/meditacao.css">
+    <link rel="stylesheet" href="css/mobile-shell.css">
+</head>
+<body>
+    <main class="meditation-page">
+        <header class="meditation-header">
+            <a class="back-link" href="dashboard.html" aria-label="Voltar para o início">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+                <span>Voltar</span>
+            </a>
+            <a class="brand-link" href="dashboard.html" aria-label="SafeMind, início">SafeMind</a>
+        </header>
+
+        <section class="meditation-panel" aria-labelledby="meditation-title">
+            <div class="meditation-art" id="meditation-art">
+                <div class="art-halo" aria-hidden="true"></div>
+                <img
+                    class="meditation-illustration"
+                    src="assets/images/meditacao-guiada.png"
+                    alt="Ilustração de uma mulher sentada em posição de meditação, com os olhos fechados e expressão tranquila"
+                    fetchpriority="high"
+                >
+                <span class="art-caption">Um momento para você</span>
+            </div>
+
+            <div class="meditation-content">
+                <p class="meditation-kicker">Meditação guiada</p>
+                <h1 id="meditation-title">Faça uma pausa. Volte para si.</h1>
+                <p class="meditation-intro">Acomode-se e escute no seu ritmo. Você pode pausar ou encerrar quando quiser.</p>
+
+                <div class="session-meta" aria-label="Duração aproximada de 2 minutos">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    <span>2 minutos</span>
+                    <span class="meta-divider" aria-hidden="true"></span>
+                    <span>Sem pressa</span>
+                </div>
+
+                <div class="player" aria-label="Controles da meditação">
+                    <button class="play-button" id="meditation-play" type="button" aria-label="Iniciar meditação">
+                        <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>
+                        <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM15 5h3v14h-3z"/></svg>
+                        <span id="play-label">Começar meditação</span>
+                    </button>
+
+                    <div class="timeline">
+                        <label class="visually-hidden" for="meditation-seek">Posição do áudio</label>
+                        <input id="meditation-seek" type="range" min="0" max="0" value="0" step="0.1" disabled aria-valuetext="0:00">
+                        <div class="time-row" aria-hidden="true">
+                            <span id="elapsed-time">0:00</span>
+                            <span id="duration-time">--:--</span>
+                        </div>
+                    </div>
+                    <audio id="meditation-audio" preload="metadata" src="assets/audio/meditacao-guiada.mp3"></audio>
+                </div>
+                <p class="player-status" id="player-status" role="status" aria-live="polite">O áudio começa quando você tocar em iniciar.</p>
+
+                <aside class="gentle-note">
+                    <span class="note-mark" aria-hidden="true">✦</span>
+                    <p>Se alguma parte não parecer confortável, abra os olhos, retome sua respiração natural ou pare o áudio.</p>
+                </aside>
+            </div>
+        </section>
+
+        <details class="transcript">
+            <summary>Ler o texto da meditação</summary>
+            <div class="transcript-copy">
+                <p>Olá. Este é um momento para desacelerar e cuidar de você. Encontre uma posição confortável e permita-se fazer uma pausa. Não há nada que você precise alcançar agora. Apenas acompanhe minha voz e siga no seu próprio ritmo.</p>
+                <p>Encontre uma posição confortável. Se quiser, feche os olhos. Deixe as mãos descansarem e permita que o corpo receba o apoio do lugar onde você está.</p>
+                <p>Inspire devagar pelo nariz… e solte o ar com calma. Mais uma vez: inspire suavemente… e, ao expirar, deixe os ombros relaxarem.</p>
+                <p>Não precisa mudar nada agora. Apenas perceba a respiração acontecendo, no seu ritmo. Se algum pensamento aparecer, tudo bem. Observe-o passar e, com gentileza, volte a atenção para o ar entrando e saindo.</p>
+                <p>Sinta os pés apoiados. Relaxe as pernas. Solte a mandíbula e suavize a testa. A cada expiração, permita que o corpo fique um pouco mais tranquilo.</p>
+                <p>Imagine um lugar sereno, real ou inventado. Note as cores, a luz e os sons ao redor. Permaneça ali por alguns instantes, respirando com calma. Você não precisa resolver tudo neste momento. Pode apenas estar aqui.</p>
+                <p>Inspire, percebendo o ar. Expire, soltando um pouco da tensão. Faça isso mais uma vez, sem pressa.</p>
+                <p>Aos poucos, perceba novamente o ambiente ao seu redor. Sinta o apoio sob o corpo e movimente devagar as mãos e os pés. Quando se sentir pronto, abra os olhos.</p>
+                <p>Leve consigo essa pausa tranquila. Você pode voltar à sua respiração sempre que quiser.</p>
+            </div>
+        </details>
+
+        <footer class="meditation-footer">Seu tempo é seu. Faça esta prática do jeito que for confortável para você.</footer>
+    </main>
+
+    <script type="module" src="js/meditacao.js"></script>
+</body>
+</html>
+

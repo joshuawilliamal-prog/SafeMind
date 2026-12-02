@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f0f8">
+    <meta name="description" content="Escolha uma paisagem sonora suave e faça uma pausa no seu ritmo.">
+    <title>Sons relaxantes | SafeMind</title>
+    <link rel="stylesheet" href="css/experiencias.css">
+    <link rel="stylesheet" href="css/mobile-shell.css">
+</head>
+<body class="sound-page">
+    <main class="activity-shell">
+        <header class="activity-header">
+            <a class="activity-back" href="dashboard.html"><span aria-hidden="true">‹</span> Início</a>
+            <a class="activity-brand" href="dashboard.html">SafeMind</a>
+        </header>
+
+        <section class="activity-card sound-card" aria-labelledby="sound-title">
+            <div class="sound-art" id="sound-art" aria-hidden="true">
+                <div class="sound-orbit orbit-one"></div><div class="sound-orbit orbit-two"></div>
+                <div class="sound-center"><span class="sound-glyph">♪</span></div>
+                <div class="sound-horizon"></div>
+                <p class="sound-art-caption" id="sound-art-caption">Chuva suave</p>
+            </div>
+            <div class="activity-copy">
+                <p class="activity-kicker">Um espaço para desacelerar</p>
+                <h1 id="sound-title">Sons relaxantes</h1>
+                <p class="activity-intro">Escolha um som ambiente, ajuste o volume e deixe-o acompanhar sua pausa. O som só começa quando você tocar em iniciar.</p>
+
+                <div class="sound-scenes" role="group" aria-label="Escolher paisagem sonora">
+                    <button class="sound-scene is-selected" type="button" data-scene="rain" aria-pressed="true"><span aria-hidden="true">⌁</span> Chuva suave</button>
+                    <button class="sound-scene" type="button" data-scene="ocean" aria-pressed="false"><span aria-hidden="true">≈</span> Mar calmo</button>
+                    <button class="sound-scene" type="button" data-scene="forest" aria-pressed="false"><span aria-hidden="true">❧</span> Brisa na natureza</button>
+                </div>
+
+                <label class="volume-control" for="sound-volume"><span>Volume</span><span id="volume-value">14%</span></label>
+                <input class="volume-range" id="sound-volume" type="range" min="0" max="35" value="14" aria-valuetext="14 por cento">
+
+                <button class="activity-primary sound-toggle" id="sound-toggle" type="button" aria-pressed="false">Começar som</button>
+                <p class="sound-status" id="sound-status" role="status" aria-live="polite">Escolha um som e inicie quando quiser.</p>
+                <p class="safety-note">Estes sons são gerados no navegador, não são gravações. Mantenha o volume confortável e pare se incomodar.</p>
+            </div>
+        </section>
+        <p class="activity-footer">Sem metas ou contagem. Só um som de fundo, se ele ajudar.</p>
+    </main>
+    <script src="js/sons.js"></script>
+    <script type="module">import { requireAuth } from './js/auth-firebase.js'; requireAuth();</script>
+</body>
+</html>

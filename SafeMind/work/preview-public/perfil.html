@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeMind - Perfil</title>
+
+    <!-- Folhas de Estilo -->
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/mobile-shell.css">
+</head>
+<body>
+
+    <!-- Ondas Orgânicas no Fundo na Identidade SafeMind -->
+    <div class="background-waves" aria-hidden="true">
+        <svg class="wave-shape wave-1" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,80 C160,190 280,30 500,140 L500,0 L0,0 Z"></path>
+        </svg>
+        <svg class="wave-shape wave-2" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+            <path d="M500,140 C340,240 200,180 0,380 L0,500 L500,500 Z"></path>
+        </svg>
+    </div>
+
+    <!-- Container Principal do Aplicativo -->
+    <main class="app-container">
+
+        <div class="profile-screen-container">
+
+            <!-- Header Topo com Menu Hambúrguer -->
+            <header class="top-header">
+                <button class="menu-toggle-btn" id="menu-toggle" aria-label="Abrir Menu">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="8" y1="5.5" x2="22" y2="5.5"></line>
+                        <line x1="8" y1="12" x2="22" y2="12"></line>
+                        <line x1="8" y1="18.5" x2="22" y2="18.5"></line>
+                        <circle cx="3.5" cy="5.5" r="1.5" fill="currentColor"></circle>
+                        <circle cx="3.5" cy="12" r="1.5" fill="currentColor"></circle>
+                        <circle cx="3.5" cy="18.5" r="1.5" fill="currentColor"></circle>
+                    </svg>
+                </button>
+            </header>
+
+            <!-- Hero do Perfil: Avatar + Nome + Função (Fiel à imagem de referência) -->
+            <div class="profile-hero-card">
+                <div class="profile-avatar-wrapper">
+                    <img
+                        alt="Foto de perfil"
+                        class="profile-avatar-img"
+                        id="user-avatar-img"
+                        hidden
+                    >
+                    <div class="profile-avatar-fallback" id="user-avatar-fallback" aria-hidden="true">U</div>
+                    <button class="avatar-edit-badge" id="avatar-edit-button" type="button" title="Trocar foto de perfil" aria-label="Trocar foto de perfil">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 20h9"></path>
+                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                        </svg>
+                    </button>
+                    <input id="avatar-file-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+                </div>
+
+                <div class="profile-identity-group">
+                    <h2 class="profile-name-title" id="profile-display-name">Usuário</h2>
+                    <p class="profile-role-subtitle" id="profile-display-role">Membro SafeMind</p>
+                </div>
+            </div>
+
+            <!-- Faixa com Ondas Curvas Fluidas (Swoosh Waves na Paleta SafeMind) -->
+            <div class="profile-wave-banner" aria-hidden="true">
+                <svg class="profile-swoosh-svg" viewBox="0 0 420 72" preserveAspectRatio="none">
+                    <defs>
+                        <!-- Gradiente 1 SafeMind: Lilás a Roxo Profundo -->
+                        <linearGradient id="waveGradBack" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#bd99b9" />
+                            <stop offset="100%" stop-color="#643f6c" />
+                        </linearGradient>
+                        <!-- Gradiente 2 SafeMind: Lavanda a Violeta -->
+                        <linearGradient id="waveGradFront" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#b4b3d8" />
+                            <stop offset="50%" stop-color="#bd99b9" />
+                            <stop offset="100%" stop-color="#a496ca" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M0,28 C120,68 280,6 420,44 L420,72 L0,72 Z" fill="url(#waveGradBack)" opacity="0.95" />
+                    <path d="M0,42 C140,8 260,62 420,24 L420,72 L0,72 Z" fill="url(#waveGradFront)" />
+                </svg>
+            </div>
+
+            <!-- Lista de Menus do Perfil (Idêntica à referência, com cores SafeMind) -->
+            <div class="profile-menu-list">
+
+                <!-- 1. My Profile -->
+                <a href="editar-perfil.html" class="profile-menu-item highlighted-item">
+                    <div class="menu-item-icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <span class="menu-item-label">Meu perfil</span>
+                </a>
+
+                <!-- 2. Messages (Com Badge Numérico) -->
+                <a href="javascript:void(0)" class="profile-menu-item">
+                    <div class="menu-item-icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                    </div>
+                    <span class="menu-item-label">Mensagens</span>
+                </a>
+
+                <!-- 3. Favourites -->
+                <a href="javascript:void(0)" class="profile-menu-item">
+                    <div class="menu-item-icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </div>
+                    <span class="menu-item-label">Favoritos</span>
+                </a>
+
+                <!-- 4. Location (Item Selecionado com destaque suave lilás) -->
+                <a href="javascript:void(0)" class="profile-menu-item">
+                    <div class="menu-item-icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <span class="menu-item-label">Localização</span>
+                </a>
+
+                <!-- 5. Settings -->
+                <a href="javascript:void(0)" class="profile-menu-item">
+                    <div class="menu-item-icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                    </div>
+                    <span class="menu-item-label">Configurações</span>
+                </a>
+
+            </div>
+
+            <!-- Divisor e Botão de Logout -->
+            <hr class="profile-divider">
+
+            <button type="button" class="profile-logout-btn" id="btn-profile-logout">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                <span>Logout</span>
+            </button>
+
+        </div>
+
+    </main>
+
+    <!-- Barra de Navegação Inferior Flutuante com Redirecionamento -->
+    <nav class="bottom-nav-container" aria-label="Navegação do Aplicativo">
+        <div class="bottom-nav-bar">
+            <!-- Botão Home -> Redireciona para /index.html -->
+            <a href="dashboard.html" class="nav-tab-btn" aria-label="Início">
+                <svg class="nav-icon-home-animated" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                    <path class="icon-roof" d="M5 12l-2 0l9 -9l9 9l-2 0"></path>
+                    <path class="icon-house" d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"></path>
+                    <path class="icon-door" d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"></path>
+                </svg>
+                <span class="nav-tab-label">Início</span>
+            </a>
+
+            <!-- Agende sua Terapia -->
+            <a href="agendar.html" class="nav-tab-btn therapy-nav-tab" aria-label="Agende sua Terapia">
+                <div class="nav-brain-badge">
+                    <svg class="nav-icon-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.04Z"></path>
+                        <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.04Z"></path>
+                    </svg>
+                </div>
+                <span class="nav-tab-label">Terapia</span>
+            </a>
+
+            <!-- Botão Perfil Ativo -->
+            <a href="perfil.html" class="nav-tab-btn active" aria-label="Perfil" aria-current="page">
+                <svg class="nav-icon-user" viewBox="0 0 24 24">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path>
+                </svg>
+                <span class="nav-tab-label">Perfil</span>
+            </a>
+        </div>
+    </nav>
+
+    <script src="js/nav-animation.js"></script>
+</body>
+</html>

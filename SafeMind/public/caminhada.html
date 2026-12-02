@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f0f8">
+    <meta name="description" content="Uma pausa guiada para perceber o caminho e o momento presente, caminhando ou sentado.">
+    <title>Caminhada consciente | SafeMind</title>
+    <link rel="stylesheet" href="css/experiencias.css">
+    <link rel="stylesheet" href="css/mobile-shell.css">
+</head>
+<body class="walk-page">
+    <main class="activity-shell">
+        <header class="activity-header">
+            <a class="activity-back" href="dashboard.html"><span aria-hidden="true">‹</span> Início</a>
+            <a class="activity-brand" href="dashboard.html">SafeMind</a>
+        </header>
+
+        <section class="activity-card walk-card" aria-labelledby="walk-title">
+            <div class="walk-scene" aria-hidden="true">
+                <svg viewBox="0 0 540 350" role="presentation">
+                    <defs><linearGradient id="walkSky" x2="0" y2="1"><stop stop-color="#d8e3e2"/><stop offset="1" stop-color="#f4e9dd"/></linearGradient><linearGradient id="walkPath" x2="0" y2="1"><stop stop-color="#dfc9b4"/><stop offset="1" stop-color="#b98e76"/></linearGradient></defs>
+                    <rect width="540" height="350" fill="url(#walkSky)"/>
+                    <circle cx="410" cy="67" r="34" fill="#f7e2b5" opacity=".88"/>
+                    <path d="M0 204Q89 152 166 192T330 173T540 184V350H0Z" fill="#9daea0"/>
+                    <path d="M0 228Q103 190 190 222T365 212T540 221V350H0Z" fill="#829889"/>
+                    <path d="M223 350Q251 276 259 215H298Q304 276 344 350Z" fill="url(#walkPath)"/>
+                    <g fill="#617b6d"><path d="M72 252V95h12v157zM38 133q40-84 80 0-40 18-80 0zM43 169q35-72 71 0-36 20-71 0z"/><path d="M447 239V75h12v164zM412 119q42-84 83 0-41 19-83 0zM410 158q39-77 78 0-39 18-78 0z"/><path d="M144 218V126h9v92zM119 156q30-60 60 0-30 14-60 0z"/></g>
+                    <path d="M271 235v17m-8-4 8 4 8-4" fill="none" stroke="#95705f" stroke-linecap="round" stroke-width="3" opacity=".7"/>
+                </svg>
+                <span class="scene-caption">Um passo de cada vez</span>
+            </div>
+
+            <div class="activity-copy">
+                <p class="activity-kicker">Pausa consciente</p>
+                <h1 id="walk-title">Caminhada ao ar livre</h1>
+                <p class="activity-intro">Perceba o caminho com curiosidade. Você pode caminhar em um local seguro ou acompanhar a prática sentado, imaginando um lugar tranquilo.</p>
+
+                <div class="walk-guide" id="walk-guide" aria-live="polite" aria-atomic="true">
+                    <div class="walk-progress-row"><span id="walk-step-count">Preparação</span><span id="walk-progress-text">No seu ritmo</span></div>
+                    <div class="walk-progress-track" aria-hidden="true"><span id="walk-progress-fill"></span></div>
+                    <h2 id="walk-step-title">Antes de começar</h2>
+                    <p id="walk-step-copy">Escolha um lugar onde você possa caminhar com segurança. Se preferir ficar parado, apoie os pés e imagine uma trilha serena.</p>
+                </div>
+
+                <div class="walk-controls">
+                    <button class="activity-primary" id="walk-next" type="button">Começar a pausa</button>
+                    <button class="activity-secondary" id="walk-back" type="button" hidden>Voltar</button>
+                </div>
+                <p class="safety-note">Mantenha a atenção ao ambiente e ao caminho. Não use o celular enquanto caminha. Pare se algo não estiver confortável.</p>
+            </div>
+        </section>
+        <p class="activity-footer">Você decide o ritmo e até onde quer ir.</p>
+    </main>
+    <script src="js/caminhada.js"></script>
+    <script type="module">import { requireAuth } from './js/auth-firebase.js'; requireAuth();</script>
+</body>
+</html>

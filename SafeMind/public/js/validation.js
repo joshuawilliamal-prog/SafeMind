@@ -102,9 +102,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const registerForm = document.getElementById('register-form');
     const phoneInput = document.getElementById('reg-phone');
 
-    if (registerForm) {
-        registerForm.addEventListener('submit', validateRegisterForm);
-    }
+    // register.html conecta o submit diretamente ao fluxo Firebase.
+    // O validador legado redireciona antes de criar a conta, então não deve
+    // interceptar o cadastro nessa tela.
 
     if (phoneInput) {
         phoneInput.addEventListener('input', formatPhoneInput);

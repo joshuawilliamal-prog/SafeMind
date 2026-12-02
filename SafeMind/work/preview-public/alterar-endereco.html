@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeMind - Alterar Endereço</title>
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+    <link rel="stylesheet" href="css/perfil.css" />
+      <link rel="stylesheet" href="css/mobile-shell.css">
+</head>
+  <body>
+    <div class="auth-container profile-layout">
+      <header class="profile-header">
+        <button
+          class="back-btn"
+          onclick="window.location.href = 'editar-perfil.html'"
+        >
+          ❮
+        </button>
+        <h2 class="header-title">Alterar Endereço</h2>
+        <div style="width: 24px"></div>
+      </header>
+
+      <form class="auth-form" id="edit-address-form" style="width: 100%">
+        <div class="input-group">
+          <input
+            type="text"
+            id="address-cep"
+            class="input-field"
+            placeholder="CEP (00000-000)"
+            maxlength="9"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <input
+            type="text"
+            id="address-street"
+            class="input-field"
+            placeholder="Rua / Avenida"
+            required
+          />
+        </div>
+
+        <div style="display: flex; gap: 15px; width: 100%">
+          <div class="input-group" style="flex: 1">
+            <input
+              type="text"
+              id="address-number"
+              class="input-field"
+              placeholder="Nº"
+              required
+            />
+          </div>
+          <div class="input-group" style="flex: 2">
+            <input
+              type="text"
+              id="address-complement"
+              class="input-field"
+              placeholder="Comp. (Opcional)"
+            />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <input
+            type="text"
+            id="address-neighborhood"
+            class="input-field"
+            placeholder="Bairro"
+            required
+          />
+        </div>
+
+        <div style="display: flex; gap: 15px; width: 100%">
+          <div class="input-group" style="flex: 3">
+            <input
+              type="text"
+              id="address-city"
+              class="input-field"
+              placeholder="Cidade"
+              required
+            />
+          </div>
+          <div class="input-group" style="flex: 1">
+            <input
+              type="text"
+              id="address-state"
+              class="input-field"
+              placeholder="UF"
+              maxlength="2"
+              style="text-transform: uppercase"
+              required
+            />
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="action-btn btn-submit-sms"
+          style="width: 100%; margin-top: 15px"
+        >
+          Atualizar Endereço
+        </button>
+      </form>
+    </div>
+
+    <script>
+      // 1. Carrega o endereço anteriormente salvo (se houver) ao abrir a tela
+      document.addEventListener('DOMContentLoaded', () => {
+        const savedAddress = JSON.parse(localStorage.getItem('userAddress'));
+        if (savedAddress) {
+          document.getElementById('address-cep').value = savedAddress.cep || '';
+          document.getElementById('address-street').value = savedAddress.rua || '';
+          document.getElementById('address-number').value = savedAddress.numero || '';
+          document.getElementById('address-complement').value = savedAddress.complemento || '';
+          document.getElementById('address-neighborhood').value = savedAddress.bairro || '';
+          document.getElementById('address-city').value = savedAddress.cidade || '';
+          document.getElementById('address-state').value = savedAddress.estado || '';
+        }
+      });
+
+      // 2. Máscara e busca automática via API do ViaCEP
+      document.getElementById('address-cep').addEventListener('input', function (e) {
+        let value = e.target.value.replace(/\D/g, '');
+
+        if (value.length > 5) {
+          e.target.value = value.slice(0, 5) + '-' + value.slice(5, 8);
+        } else {
+          e.target.value = value;
+        }
+
+        if (value.length === 8) {
+          fetch(`https://viacep.com.br/ws/${value}/json/`)
+            .then((response) => response.json())
+            .then((data) => {
+              if (!data.erro) {
+                document.getElementById('address-street').value = data.logradouro;
+                document.getElementById('address-neighborhood').value = data.bairro;
+                document.getElementById('address-city').value = data.localidade;
+                document.getElementById('address-state').value = data.uf;
+
+                document.getElementById('address-number').focus();
+              } else {
+                alert('CEP não encontrado.');
+              }
+            })
+            .catch(() => alert('Erro ao buscar o CEP. Verifique sua conexão.'));
+        }
+      });
+
+      // 3. Salvamento de dados e redirecionamento direto
+      document.getElementById('edit-address-form').addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const addressData = {
+          cep: document.getElementById('address-cep').value,
+          rua: document.getElementById('address-street').value,
+          numero: document.getElementById('address-number').value,
+          complemento: document.getElementById('address-complement').value,
+          bairro: document.getElementById('address-neighborhood').value,
+          cidade: document.getElementById('address-city').value,
+          estado: document.getElementById('address-state').value,
+        };
+
+        // Salva os dados no navegador
+        localStorage.setItem('userAddress', JSON.stringify(addressData));
+
+        // Redireciona imediatamente para evitar travamentos de alerta
+        window.location.replace('editar-perfil.html');
+      });
+    </script>
+  </body>
+</html>

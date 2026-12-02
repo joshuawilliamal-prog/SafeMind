@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f3fa">
+    <title>Verificação por SMS | SafeMind</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/sms.css">
+
+    <script type="importmap">
+        {
+            "imports": {
+                "react": "https://esm.sh/react@18.3.1",
+                "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+                "react-dom/client": "https://esm.sh/react-dom@18.3.1/client?external=react",
+                "react-useanimations": "https://esm.sh/react-useanimations@3.1.1?external=react",
+                "react-useanimations/lib/check": "https://esm.sh/react-useanimations@3.1.1/lib/check?external=react"
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/mobile-shell.css">
+</head>
+<body>
+    <main class="auth-container sms-layout">
+        <header class="sms-header">
+            <button
+                type="button"
+                class="back-btn"
+                onclick="navigateTo('index.html')"
+                aria-label="Voltar para a tela de login">
+                ❮
+            </button>
+        </header>
+
+        <section class="sms-card phone-register-box" id="phone-register-box">
+            <div class="phone-register-header">
+                <h1>Verificação de segurança</h1>
+                <p>Para proteger sua conta, precisamos que você cadastre seu número de celular.</p>
+            </div>
+
+            <div class="phone-input-group">
+                <div class="phone-field phone-country-field">
+                    <label for="phone-country">País / região</label>
+                    <select id="phone-country" autocomplete="country">
+                        <option value="BR">Brasil (+55)</option>
+                        <option value="US">Estados Unidos (+1)</option>
+                        <option value="IT">Itália (+39)</option>
+                    </select>
+                </div>
+                <div class="phone-parts">
+                    <div class="phone-field phone-field-ddd">
+                        <label for="phone-ddd" id="phone-area-label">DDD</label>
+                        <input
+                            type="tel"
+                            id="phone-ddd"
+                            placeholder="11"
+                            autocomplete="tel-local-prefix"
+                            inputmode="numeric"
+                            maxlength="2"
+                            pattern="[0-9]{2}"
+                            aria-describedby="phone-error"
+                            required
+                        >
+                    </div>
+                    <div class="phone-field phone-field-number">
+                        <label for="phone-number">Número</label>
+                        <input
+                            type="tel"
+                            id="phone-number"
+                            placeholder="99999-9999"
+                            autocomplete="tel-local"
+                            inputmode="numeric"
+                            maxlength="10"
+                            aria-describedby="phone-error"
+                            required
+                        >
+                    </div>
+                </div>
+                <p class="phone-error" id="phone-error" role="alert" hidden></p>
+            </div>
+
+            <button type="button" id="send-phone-code" class="btn-submit-sms">
+                Enviar código SMS
+            </button>
+
+            <p class="phone-register-info">
+                Seu número será utilizado para autenticação e segurança da sua conta.
+            </p>
+        </section>
+
+        <p class="local-sms-note" id="local-sms-note" role="note" hidden>
+            Demonstração local: use <strong>123456</strong>. Nenhum SMS será enviado e a MFA não será ativada na sua conta.
+        </p>
+
+        <div id="sms-verification-area" hidden>
+            <div id="sms-code-step">
+                <header class="sms-title-box">
+                    <h2>Confirme seu celular</h2>
+                </header>
+
+                <section class="sms-card instruction-card">
+                    <p id="sms-code-instruction">
+                        <span id="sms-real-code-instruction">
+                            Enviamos um código de 6 dígitos para
+                            <strong class="phone-highlight" id="phone-display"></strong>.
+                        </span>
+                        <span id="sms-demo-code-instruction" hidden>
+                            Digite o código de demonstração <strong>123456</strong>.
+                        </span>
+                    </p>
+                </section>
+
+                <section class="sms-card inputs-card">
+                    <form id="sms-form" autocomplete="off">
+                        <div class="digit-container" role="group" aria-label="Código de verificação com 6 dígitos">
+                            <input type="text" class="sms-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" autocomplete="one-time-code" aria-label="Dígito 1 do código" required autofocus>
+                            <input type="text" class="sms-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="Dígito 2 do código" required>
+                            <input type="text" class="sms-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="Dígito 3 do código" required>
+                            <input type="text" class="sms-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="Dígito 4 do código" required>
+                            <input type="text" class="sms-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="Dígito 5 do código" required>
+                            <input type="text" class="sms-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="Dígito 6 do código" required>
+                        </div>
+
+                        <div class="resend-container">
+                            <p>
+                                Não recebeu o código?
+                                <button type="button" id="resend-btn" class="resend-link">
+                                    Reenviar código
+                                </button>
+                            </p>
+                        </div>
+                    </form>
+                </section>
+
+                <button
+                    type="submit"
+                    form="sms-form"
+                    class="btn-submit-sms"
+                    id="btn-submit-sms">
+                    Verificar código
+                </button>
+            </div>
+
+            <section class="sms-success-state" id="sms-success-state" role="status" aria-live="polite" aria-labelledby="sms-success-title" hidden>
+                <div class="sms-success-animation" id="sms-success-animation" aria-hidden="true">
+                    <svg class="sms-success-fallback" viewBox="0 0 64 64" aria-hidden="true">
+                        <path d="M17 33.5 27 43l21-23" />
+                    </svg>
+                </div>
+                <h2 id="sms-success-title">Celular verificado!</h2>
+                <p id="sms-success-message">Seu número foi confirmado com segurança.</p>
+                <p class="success-redirect-note">Você será redirecionado em instantes.</p>
+            </section>
+        </div>
+
+        <div id="recaptcha-container"></div>
+        <div id="sms-toast" class="popup-toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script type="module" src="js/sms.js?v=20261202-local-demo"></script>
+</body>
+</html>

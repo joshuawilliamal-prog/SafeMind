@@ -1,0 +1,132 @@
+/* App-wide phone canvas: full width on phones, centered device-sized surface elsewhere. */
+html {
+    min-height: 100%;
+    background: linear-gradient(145deg, #eeebf5, #f6edf0 58%, #efedf3);
+    scroll-padding-bottom: 24px;
+}
+
+body {
+    width: min(100%, 430px);
+    min-width: 320px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    position: relative;
+    overflow-x: hidden;
+    color: #342b36;
+    background: #f5f3f6;
+    box-shadow: 0 0 48px rgba(57, 44, 68, .14);
+}
+
+/* Keep the main screens sized to the phone canvas even on desktop monitors. */
+.app-container,
+.therapy-page,
+.breathing-page,
+.meditation-page,
+.activity-shell,
+.auth-container {
+    width: 100%;
+    max-width: none;
+}
+
+.app-container {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.background-waves {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.meditation-page,
+.activity-shell {
+    padding-right: 12px;
+    padding-left: 12px;
+}
+
+.meditation-panel,
+.activity-card {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.meditation-art,
+.walk-scene,
+.sound-art {
+    min-height: 0;
+    height: clamp(245px, 70vw, 310px);
+}
+
+.meditation-illustration {
+    width: min(100%, 330px);
+    height: 100%;
+    max-height: 320px;
+}
+
+.meditation-content,
+.activity-copy {
+    padding: 25px 20px 23px;
+}
+
+.journal-shell {
+    max-width: none;
+}
+
+.therapy-page,
+.breathing-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+body.body-desabafar {
+    display: block;
+    padding: 1px 16px 28px;
+    background: radial-gradient(ellipse at 20% 0, #e8e5f7, transparent 42%),
+        linear-gradient(160deg, #f8f6fa, #f1edf4 76%);
+}
+
+body.body-desabafar > .container-desabafar {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    max-height: none;
+    min-height: calc(100dvh - 29px);
+    padding: 20px 0 28px;
+    overflow: visible;
+}
+
+body.body-desabafar > .conteudo-ansiedade {
+    padding-top: 64px;
+}
+
+body.body-desabafar .btn-voltar {
+    top: 20px;
+    left: 16px;
+    color: #514266;
+}
+
+@media (max-width: 480px) {
+    html {
+        background: #f5f3f6;
+    }
+
+    body {
+        width: 100%;
+        box-shadow: none;
+    }
+}
+
+@media (max-width: 360px) {
+    .meditation-page,
+    .activity-shell {
+        padding-right: 8px;
+        padding-left: 8px;
+    }
+
+    .meditation-content,
+    .activity-copy {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f0f8">
+    <title>Meu perfil | SafeMind</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/perfil.css">
+    <link rel="stylesheet" href="css/editar-perfil.css">
+    <link rel="stylesheet" href="css/mobile-shell.css">
+</head>
+<body>
+    <main class="auth-container profile-layout profile-edit-screen">
+        <header class="profile-header">
+            <a class="back-btn" href="perfil.html" aria-label="Voltar ao perfil">‹</a>
+            <div>
+                <p class="profile-edit-kicker">SUA CONTA SAFEMIND</p>
+                <h1 class="header-title">Meu perfil</h1>
+            </div>
+            <span class="profile-header-spacer" aria-hidden="true"></span>
+        </header>
+
+        <p class="profile-edit-intro">Mantenha suas informações atualizadas. Você pode alterar estes dados quando quiser.</p>
+
+        <form class="auth-form profile-edit-form" id="edit-profile-form">
+            <label class="input-group">
+                <span class="profile-field-label">Nome</span>
+                <input type="text" id="edit-name" class="input-field" autocomplete="name" maxlength="80" required>
+            </label>
+
+            <label class="input-group">
+                <span class="profile-field-label">E-mail da conta</span>
+                <input type="email" id="edit-email" class="input-field profile-readonly-field" autocomplete="email" readonly aria-describedby="email-help">
+                <small id="email-help" class="profile-field-help">Para proteger sua conta, o e-mail não pode ser alterado por aqui.</small>
+            </label>
+
+            <div class="profile-field-row">
+                <label class="input-group">
+                    <span class="profile-field-label">Idade</span>
+                    <input type="number" id="edit-age" class="input-field" inputmode="numeric" min="1" max="120">
+                </label>
+
+                <label class="input-group">
+                    <span class="profile-field-label">Como prefere se identificar?</span>
+                    <select id="edit-gender" class="input-field">
+                        <option value="">Prefiro não informar</option>
+                        <option value="Feminino">Feminino</option>
+                        <option value="Masculino">Masculino</option>
+                        <option value="Não binário">Não binário</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </label>
+            </div>
+
+            <p class="profile-save-status" id="profile-save-status" role="status" aria-live="polite"></p>
+            <button type="submit" class="action-btn profile-save-button" id="profile-save-button">
+                Salvar alterações
+            </button>
+        </form>
+
+        <section class="profile-extra-options" aria-label="Outras opções da conta">
+            <a href="alterar-endereco.html" class="profile-option-item">
+                <span class="option-icon" aria-hidden="true">📍</span>
+                <span class="option-text">Endereço</span>
+                <span class="option-arrow" aria-hidden="true">›</span>
+            </a>
+            <a href="forgot.html" class="profile-option-item">
+                <span class="option-icon" aria-hidden="true">🔒</span>
+                <span class="option-text">Alterar senha</span>
+                <span class="option-arrow" aria-hidden="true">›</span>
+            </a>
+        </section>
+    </main>
+</body>
+</html>

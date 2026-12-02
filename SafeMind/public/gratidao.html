@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f0f8">
+    <meta name="description" content="Anote algo que você gostaria de guardar do seu dia, sem obrigação de encontrar uma resposta positiva.">
+    <title>Diário de gratidão | SafeMind</title>
+    <link rel="stylesheet" href="css/experiencias.css">
+    <link rel="stylesheet" href="css/mobile-shell.css">
+</head>
+<body class="gratitude-page">
+    <main class="activity-shell journal-shell">
+        <header class="activity-header">
+            <a class="activity-back" href="dashboard.html"><span aria-hidden="true">‹</span> Início</a>
+            <a class="activity-brand" href="dashboard.html">SafeMind</a>
+        </header>
+
+        <section class="journal-card" aria-labelledby="journal-title">
+            <div class="journal-heading">
+                <div class="journal-symbol" aria-hidden="true"><span>✿</span></div>
+                <div>
+                    <p class="activity-kicker">Um registro só seu</p>
+                    <h1 id="journal-title">Diário de gratidão</h1>
+                    <p class="activity-intro">Não precisa ser algo grandioso. Você pode anotar um detalhe do dia, uma pessoa ou algo que gostaria de lembrar.</p>
+                </div>
+            </div>
+
+            <form class="journal-form" id="gratitude-form">
+                <label class="journal-prompt" for="gratitude-entry">O que você gostaria de guardar de hoje?</label>
+                <textarea id="gratitude-entry" maxlength="500" rows="5" placeholder="Escreva no seu ritmo, ou deixe em branco por enquanto…" aria-describedby="privacy-note character-count" required></textarea>
+                <div class="journal-form-footer">
+                    <span id="character-count" aria-live="off">0 / 500</span>
+                    <button class="activity-primary" type="submit">Guardar registro</button>
+                </div>
+                <p class="journal-feedback" id="journal-feedback" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="privacy-note" id="privacy-note">
+                <span aria-hidden="true">⌂</span>
+                <p>Seus registros ficam apenas neste navegador e neste aparelho; não são enviados nem sincronizados. Se outras pessoas usam este aparelho, evite escrever algo que queira manter em sigilo.</p>
+            </div>
+
+            <section class="journal-history" aria-labelledby="history-title">
+                <div class="history-heading"><h2 id="history-title">Seus registros</h2><span id="entry-count">Nenhum registro</span></div>
+                <div class="entry-list" id="entry-list" aria-live="polite"></div>
+                <p class="empty-history" id="empty-history">Quando quiser guardar algo, seu registro aparecerá aqui.</p>
+            </section>
+        </section>
+        <p class="activity-footer">Você não precisa sentir gratidão agora. Escrever é opcional; esta página pode ser só uma pausa.</p>
+    </main>
+    <script src="js/gratidao.js"></script>
+    <script type="module">import { requireAuth } from './js/auth-firebase.js'; requireAuth();</script>
+</body>
+</html>

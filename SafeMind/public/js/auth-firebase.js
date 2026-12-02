@@ -15,6 +15,12 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 
 import { auth, db } from './firebase-config.js';
+import {
+    doc,
+    getDoc,
+    setDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
 // ──────────────────────────────────────────────
 //  Helpers de UI
@@ -78,6 +84,12 @@ const FIREBASE_ERRORS = {
     'auth/operation-not-allowed':       'Login com Google não está ativado no Firebase Console! Vá em Authentication > Sign-in method e ative o Google.',
     'auth/popup-blocked':               'O pop-up de login foi bloqueado pelo navegador. Por favor, permita pop-ups para este site.',
     'auth/internal-error':              'Erro interno do Firebase. Verifique se o Google está ativado no Console.'
+    ,'auth/operation-not-allowed':      'Ative o provedor de autenticação no Firebase Console.'
+    ,'auth/invalid-phone-number':       'Número de telefone inválido. Informe o código do país, DDD e número.'
+    ,'auth/quota-exceeded':             'Limite de SMS do Firebase excedido. Tente novamente mais tarde.'
+    ,'auth/captcha-check-failed':       'A verificação reCAPTCHA falhou. Atualize a página e tente novamente.'
+    ,'auth/invalid-verification-code':  'Código SMS incorreto. Confira os seis dígitos.'
+    ,'auth/code-expired':               'Este código expirou. Solicite um novo SMS.'
 };
 
 function getErrorMsg(code, fallbackMessage) {
@@ -189,6 +201,9 @@ export async function registerWithEmail(name, email, password, phone) {
 
         // Atualiza o displayName do perfil Firebase
         await updateProfile(cred.user, { displayName: name });
+
+        // O número digitado durante o cadastro é sugerido na tela MFA.
+        // A conta só será considerada protegida após confirmar o código SMS.
 
         // Salva dados no Firestore
         await saveUserToFirestore(cred.user, { name, phone, provider: 'email' });
@@ -441,8 +456,12 @@ export function requireAuth() {
 
             // Exige que a conta tenha um fator de segurança cadastrado
             const enrolledFactors = multiFactor(user).enrolledFactors;
+            const isLocalSmsDemoOrigin = window.location.protocol === 'file:'
+                || ['localhost', '127.0.0.1', '::1'].includes(window.location.hostname);
+            const hasLocalSmsDemoVerification = isLocalSmsDemoOrigin
+                && localStorage.getItem('safemindLocalSmsDemoUser') === user.uid;
 
-            if (enrolledFactors.length === 0) {
+            if (enrolledFactors.length === 0 && !hasLocalSmsDemoVerification) {
                 window.location.replace('sms.html');
                 return;
             }

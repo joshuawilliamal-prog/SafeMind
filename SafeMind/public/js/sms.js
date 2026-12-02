@@ -17,12 +17,24 @@ document.addEventListener("DOMContentLoaded", async () => {
     const smsForm = document.getElementById("sms-form");
     const submitBtn = document.getElementById("btn-submit-sms");
     const phoneDisplay = document.getElementById("phone-display");
+    const realCodeInstruction = document.getElementById("sms-real-code-instruction");
+    const demoCodeInstruction = document.getElementById("sms-demo-code-instruction");
     const toast = document.getElementById("sms-toast");
 
     const phoneInput = document.getElementById("phone-number");
+    const phoneDddInput = document.getElementById("phone-ddd");
+    const phoneCountrySelect = document.getElementById("phone-country");
+    const phoneAreaLabel = document.getElementById("phone-area-label");
+    const phoneError = document.getElementById("phone-error");
     const sendPhoneBtn = document.getElementById("send-phone-code");
     const phoneRegisterBox = document.getElementById("phone-register-box");
     const verificationArea = document.getElementById("sms-verification-area");
+    const codeStep = document.getElementById("sms-code-step");
+    const successState = document.getElementById("sms-success-state");
+    const successAnimation = document.getElementById("sms-success-animation");
+    const successTitle = document.getElementById("sms-success-title");
+    const successMessage = document.getElementById("sms-success-message");
+    const localSmsNote = document.getElementById("local-sms-note");
 
     let verificationId = null;
     let recaptchaVerifier = null;
@@ -30,8 +42,47 @@ document.addEventListener("DOMContentLoaded", async () => {
     let sending = false;
     let hasReauthenticated = false;
     let phoneNumber = "";
+    let currentUser = null;
 
     const INITIAL_SECONDS = 45;
+    const LOCAL_SMS_TEST_CODE = "123456";
+    const isLocalSmsDemo = window.location.protocol === "file:"
+        || ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
+    const PHONE_REGIONS = {
+        BR: {
+            callingCode: "55",
+            areaLabel: "DDD",
+            areaMinDigits: 2,
+            areaMaxDigits: 2,
+            localMinDigits: 8,
+            localMaxDigits: 9,
+            areaPlaceholder: "11",
+            localPlaceholder: "99999-9999",
+            validationMessage: "No Brasil, informe o DDD com 2 dígitos e o número com 8 ou 9 dígitos."
+        },
+        US: {
+            callingCode: "1",
+            areaLabel: "Código de área",
+            areaMinDigits: 3,
+            areaMaxDigits: 3,
+            localMinDigits: 7,
+            localMaxDigits: 7,
+            areaPlaceholder: "212",
+            localPlaceholder: "555-0123",
+            validationMessage: "Nos EUA, informe o código de área com 3 dígitos e o número local com 7 dígitos."
+        },
+        IT: {
+            callingCode: "39",
+            areaLabel: "Prefixo",
+            areaMinDigits: 2,
+            areaMaxDigits: 4,
+            localMinDigits: 6,
+            localMaxDigits: 10,
+            areaPlaceholder: "06",
+            localPlaceholder: "12345678",
+            validationMessage: "Na Itália, informe o prefixo com 2 a 4 dígitos e o número local com 6 a 10 dígitos."
+        }
+    };
 
     function showToast(message, isError = false) {
         if (!toast) {
@@ -50,11 +101,74 @@ document.addEventListener("DOMContentLoaded", async () => {
         }, 3200);
     }
 
-    // Recupera o telefone salvo
-    const savedPhone = localStorage.getItem("userPhone") || "";
+    if (isLocalSmsDemo && localSmsNote) {
+        localSmsNote.hidden = false;
+    }
 
-    if (phoneInput && savedPhone) {
-        phoneInput.value = savedPhone;
+    if (isLocalSmsDemo) {
+        if (sendPhoneBtn) {
+            sendPhoneBtn.textContent = "Usar código de teste";
+        }
+
+        if (realCodeInstruction) {
+            realCodeInstruction.hidden = true;
+        }
+
+        if (demoCodeInstruction) {
+            demoCodeInstruction.hidden = false;
+        }
+    }
+
+    function showVerificationCodeStep() {
+        if (phoneDisplay) {
+            phoneDisplay.textContent = `•••• •••• ${phoneNumber.slice(-4)}`;
+        }
+
+        if (phoneRegisterBox) {
+            phoneRegisterBox.hidden = true;
+        }
+
+        if (verificationArea) {
+            verificationArea.hidden = false;
+        }
+
+        digitInputs[0]?.focus();
+    }
+
+    function showVerificationSuccess() {
+        if (isLocalSmsDemo) {
+            localStorage.setItem("safemindLocalSmsDemoUser", currentUser.uid);
+        }
+
+        if (codeStep) {
+            codeStep.hidden = true;
+        }
+
+        if (successTitle && isLocalSmsDemo) {
+            successTitle.textContent = "Código de teste aceito";
+        }
+
+        if (successMessage && isLocalSmsDemo) {
+            successMessage.textContent = "Simulação concluída. A MFA não foi ativada na sua conta.";
+        }
+
+        if (successState) {
+            successState.hidden = false;
+        }
+
+        if (successAnimation) {
+            import("./sms-success.js")
+                .then(({ mountSuccessAnimation }) => {
+                    mountSuccessAnimation(successAnimation);
+                })
+                .catch(animationError => {
+                    console.error("Não foi possível carregar a animação de sucesso:", animationError);
+                });
+        }
+
+        setTimeout(() => {
+            window.location.assign("dashboard.html");
+        }, 2400);
     }
 
     // Aguarda a restauração da sessão Firebase
@@ -64,6 +178,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             resolve(currentUser);
         });
     });
+
+    currentUser = user;
 
     if (!user) {
         showToast("Sessão não encontrada. Faça login novamente.", true);
@@ -75,39 +191,223 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
 
-    // Reautenticação com Google
+    // Só pede reautenticação se o Firebase indicar que a sessão expirou.
     async function reauthenticateGoogle() {
-        const provider = new GoogleAuthProvider();
-
-        await reauthenticateWithPopup(user, provider);
+        const googleProvider = user.providerData.find(item => item.providerId === "google.com");
+        if (googleProvider) {
+            await reauthenticateWithPopup(user, new GoogleAuthProvider());
+        } else {
+            const password = window.prompt("Confirme sua senha para proteger sua conta:");
+            if (!password) throw new Error("A confirmação da senha foi cancelada.");
+            const { EmailAuthProvider, reauthenticateWithCredential } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js");
+            await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email || "", password));
+        }
 
         hasReauthenticated = true;
     }
 
-    // Normaliza telefone brasileiro
-    function getPhoneNumber() {
-        const rawPhone = phoneInput?.value.trim() || "";
-        const digits = rawPhone.replace(/\D/g, "");
+    function formatLocalNumber(value, regionKey = phoneCountrySelect?.value || "BR") {
+        const region = PHONE_REGIONS[regionKey] || PHONE_REGIONS.BR;
+        const digits = value.replace(/\D/g, "").slice(0, region.localMaxDigits);
 
-        if (digits.startsWith("55") &&
-            (digits.length === 12 || digits.length === 13)) {
-            return "+" + digits;
+        if (regionKey === "US" && digits.length > 3) {
+            return `${digits.slice(0, 3)}-${digits.slice(3)}`;
         }
 
-        if (digits.length === 10 || digits.length === 11) {
-            return "+55" + digits;
+        if (regionKey === "BR" && digits.length === 9) {
+            return `${digits.slice(0, 5)}-${digits.slice(5)}`;
         }
 
-        return "";
+        if (regionKey === "BR" && digits.length >= 5 && digits.length < 9) {
+            return `${digits.slice(0, 4)}-${digits.slice(4)}`;
+        }
+
+        return digits;
     }
 
+    function clearPhoneError() {
+        if (phoneError) {
+            phoneError.hidden = true;
+            phoneError.textContent = "";
+        }
+
+        phoneDddInput?.removeAttribute("aria-invalid");
+        phoneInput?.removeAttribute("aria-invalid");
+    }
+
+    function showPhoneError(message) {
+        if (phoneError) {
+            phoneError.textContent = message;
+            phoneError.hidden = false;
+        }
+
+        phoneDddInput?.setAttribute("aria-invalid", "true");
+        phoneInput?.setAttribute("aria-invalid", "true");
+    }
+
+    function getPhoneNumber() {
+        const region = PHONE_REGIONS[phoneCountrySelect?.value];
+        const ddd = phoneDddInput?.value.replace(/\D/g, "") || "";
+        const localNumber = phoneInput?.value.replace(/\D/g, "") || "";
+
+        if (!region
+            || ddd.length < region.areaMinDigits
+            || ddd.length > region.areaMaxDigits
+            || localNumber.length < region.localMinDigits
+            || localNumber.length > region.localMaxDigits
+            || region.callingCode.length + ddd.length + localNumber.length > 15) {
+            return "";
+        }
+
+        return `+${region.callingCode}${ddd}${localNumber}`;
+    }
+
+    function getPhoneErrorMessage() {
+        const region = PHONE_REGIONS[phoneCountrySelect?.value] || PHONE_REGIONS.BR;
+        return `${region.validationMessage} O telefone completo pode ter no máximo 15 dígitos.`;
+    }
+
+    function focusInvalidPhoneField() {
+        const region = PHONE_REGIONS[phoneCountrySelect?.value] || PHONE_REGIONS.BR;
+        const areaLength = phoneDddInput?.value.replace(/\D/g, "").length || 0;
+
+        if (areaLength < region.areaMinDigits || areaLength > region.areaMaxDigits) {
+            phoneDddInput?.focus();
+        } else {
+            phoneInput?.focus();
+        }
+    }
+
+    function updatePhoneRegion() {
+        const region = PHONE_REGIONS[phoneCountrySelect?.value] || PHONE_REGIONS.BR;
+
+        if (!phoneCountrySelect || !phoneDddInput || !phoneInput) {
+            return;
+        }
+
+        phoneAreaLabel.textContent = region.areaLabel;
+        phoneDddInput.maxLength = region.areaMaxDigits;
+        phoneDddInput.placeholder = region.areaPlaceholder;
+        phoneDddInput.pattern = region.areaMinDigits === region.areaMaxDigits
+            ? `[0-9]{${region.areaMinDigits}}`
+            : `[0-9]{${region.areaMinDigits},${region.areaMaxDigits}}`;
+        phoneDddInput.value = phoneDddInput.value
+            .replace(/\D/g, "")
+            .slice(0, region.areaMaxDigits);
+
+        phoneInput.maxLength = region.localMaxDigits
+            + (regionKeyHasMask(phoneCountrySelect.value) ? 1 : 0);
+        phoneInput.placeholder = region.localPlaceholder;
+        phoneInput.value = formatLocalNumber(phoneInput.value, phoneCountrySelect.value);
+    }
+
+    function regionKeyHasMask(regionKey) {
+        return regionKey === "BR" || regionKey === "US";
+    }
+
+    function prefillSavedPhone(value) {
+        let digits = value.replace(/\D/g, "");
+        const explicitCountryCode = value.trim().startsWith("+");
+        const savedRegion = localStorage.getItem("userPhoneRegion");
+        let regionKey = "BR";
+
+        if (explicitCountryCode) {
+            const matchingRegion = Object.entries(PHONE_REGIONS)
+                .sort(([, first], [, second]) => second.callingCode.length - first.callingCode.length)
+                .find(([, region]) => digits.startsWith(region.callingCode));
+
+            if (matchingRegion) {
+                regionKey = matchingRegion[0];
+            } else if (savedRegion && PHONE_REGIONS[savedRegion]) {
+                regionKey = savedRegion;
+            }
+        } else if (savedRegion && PHONE_REGIONS[savedRegion]) {
+            regionKey = savedRegion;
+        }
+
+        phoneCountrySelect.value = regionKey;
+        updatePhoneRegion();
+
+        const region = PHONE_REGIONS[regionKey];
+        if (explicitCountryCode && digits.startsWith(region.callingCode)) {
+            digits = digits.slice(region.callingCode.length);
+        } else if (digits.startsWith("55") && [12, 13].includes(digits.length)) {
+            digits = digits.slice(2);
+            regionKey = "BR";
+            phoneCountrySelect.value = regionKey;
+            updatePhoneRegion();
+        }
+
+        const savedAreaCode = localStorage.getItem("userPhoneRegion") === regionKey
+            ? localStorage.getItem("userPhoneArea") || ""
+            : "";
+        const areaLength = savedAreaCode
+            && digits.startsWith(savedAreaCode)
+            ? savedAreaCode.length
+            : PHONE_REGIONS[regionKey].areaMinDigits;
+
+        if (digits.length < areaLength) {
+            return;
+        }
+
+        phoneDddInput.value = digits.slice(0, areaLength);
+        phoneInput.value = formatLocalNumber(digits.slice(areaLength), regionKey);
+    }
+
+    const savedPhone = localStorage.getItem("userPhone") || "";
+    updatePhoneRegion();
+    if (savedPhone && phoneInput && phoneDddInput && phoneCountrySelect) {
+        prefillSavedPhone(savedPhone);
+    }
+
+    phoneDddInput?.addEventListener("input", () => {
+        const region = PHONE_REGIONS[phoneCountrySelect.value];
+        phoneDddInput.value = phoneDddInput.value
+            .replace(/\D/g, "")
+            .slice(0, region.areaMaxDigits);
+        clearPhoneError();
+
+        if (region.areaMinDigits === region.areaMaxDigits
+            && phoneDddInput.value.length === region.areaMaxDigits) {
+            phoneInput?.focus();
+        }
+    });
+
+    phoneInput?.addEventListener("input", () => {
+        phoneInput.value = formatLocalNumber(phoneInput.value, phoneCountrySelect.value);
+        clearPhoneError();
+    });
+
+    phoneCountrySelect?.addEventListener("change", () => {
+        updatePhoneRegion();
+        clearPhoneError();
+    });
+
     // Configuração do reCAPTCHA
-    function createRecaptcha() {
+    function resetRecaptcha() {
         if (recaptchaVerifier) {
             try {
                 recaptchaVerifier.clear();
-            } catch (_) {}
+            } catch (error) {
+                console.warn("Não foi possível limpar o reCAPTCHA anterior:", error);
+            }
+            recaptchaVerifier = null;
         }
+
+        // A API do Google conserva o estado do widget no elemento original.
+        // Trocar o nó evita reutilizar um host que já recebeu um render.
+        const container = document.getElementById("recaptcha-container");
+        if (container?.parentNode) {
+            const freshContainer = container.cloneNode(false);
+            container.replaceWith(freshContainer);
+        }
+    }
+
+    function createRecaptcha() {
+        // Uma instância só pode renderizar um widget. O reenvio substitui o
+        // host antes de chegar aqui, para que o Google não detecte um render
+        // duplicado no mesmo elemento.
+        if (recaptchaVerifier) return recaptchaVerifier;
 
         recaptchaVerifier = new RecaptchaVerifier(
             auth,
@@ -134,7 +434,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         resendBtn.disabled = true;
 
         function updateText() {
-            resendBtn.textContent = `Resend code (${remaining}s)`;
+            resendBtn.textContent = `Reenviar código (${remaining}s)`;
         }
 
         updateText();
@@ -147,7 +447,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             } else {
                 clearInterval(countdownTimer);
                 resendBtn.disabled = false;
-                resendBtn.textContent = "Resend code";
+                resendBtn.textContent = "Reenviar código";
             }
         }, 1000);
     }
@@ -167,11 +467,14 @@ document.addEventListener("DOMContentLoaded", async () => {
                 phoneNumber = getPhoneNumber();
 
                 if (!phoneNumber) {
-                    showToast("Digite um telefone válido.", true);
+                    showPhoneError(getPhoneErrorMessage());
+                    focusInvalidPhoneField();
                     return;
                 }
 
                 localStorage.setItem("userPhone", phoneNumber);
+                localStorage.setItem("userPhoneRegion", phoneCountrySelect.value);
+                localStorage.setItem("userPhoneArea", phoneDddInput.value.replace(/\D/g, ""));
             }
 
             if (!phoneNumber) {
@@ -179,43 +482,42 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
 
             if (!phoneNumber) {
-                showToast("Digite um telefone válido.", true);
+                showPhoneError(getPhoneErrorMessage());
+                focusInvalidPhoneField();
                 return;
             }
 
-            // Reautentica somente no primeiro envio
-            if (!hasReauthenticated) {
-                showToast("Confirmando sua conta Google...");
-                await reauthenticateGoogle();
+            if (isLocalSmsDemo) {
+                verificationId = "local-sms-demo";
+                showVerificationCodeStep();
+                showToast(`Modo de teste local. Use o código ${LOCAL_SMS_TEST_CODE}.`);
+                startCountdown();
+                return;
             }
 
             showToast("Enviando código SMS...");
 
-            const session = await multiFactor(user).getSession();
+            if (!isFirstSend) resetRecaptcha();
+
             const phoneProvider = new PhoneAuthProvider(auth);
             const verifier = createRecaptcha();
-
-            verificationId = await phoneProvider.verifyPhoneNumber(
-                {
-                    phoneNumber,
-                    session
-                },
-                verifier
-            );
-
-            if (phoneDisplay) {
-                phoneDisplay.textContent =
-                    "•••• ••• " + phoneNumber.slice(-4);
+            try {
+                const session = await multiFactor(user).getSession();
+                verificationId = await phoneProvider.verifyPhoneNumber(
+                    { phoneNumber, session }, verifier
+                );
+            } catch (error) {
+                if (error.code !== "auth/requires-recent-login" || hasReauthenticated) throw error;
+                showToast("Confirmando sua identidade...");
+                await reauthenticateGoogle();
+                const session = await multiFactor(currentUser).getSession();
+                resetRecaptcha();
+                verificationId = await phoneProvider.verifyPhoneNumber(
+                    { phoneNumber, session }, createRecaptcha()
+                );
             }
 
-            if (phoneRegisterBox) {
-                phoneRegisterBox.style.display = "none";
-            }
-
-            if (verificationArea) {
-                verificationArea.style.display = "block";
-            }
-
+            showVerificationCodeStep();
             showToast("Código enviado com sucesso!");
             startCountdown();
 
@@ -226,6 +528,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 "auth/invalid-phone-number": "Número de telefone inválido.",
                 "auth/too-many-requests": "Muitas tentativas. Aguarde.",
                 "auth/quota-exceeded": "Limite de SMS excedido.",
+                "auth/billing-not-enabled": "O Firebase está sem faturamento habilitado. Para enviar SMS reais, o responsável pelo projeto precisa vincular uma conta de faturamento e ativar o plano Blaze.",
                 "auth/unauthorized-domain": "Domínio não autorizado no Firebase.",
                 "auth/operation-not-allowed": "MFA por SMS não está habilitado.",
                 "auth/invalid-session": "Sessão inválida. Faça login novamente.",
@@ -271,6 +574,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     digitInputs.forEach((input, index) => {
         input.addEventListener("input", event => {
             const value = event.target.value.replace(/\D/g, "");
+            if (value.length > 1) {
+                value.slice(0, digitInputs.length).split("").forEach((digit, digitIndex) => {
+                    if (digitInputs[digitIndex]) {
+                        digitInputs[digitIndex].value = digit;
+                    }
+                });
+                digitInputs[Math.min(value.length, digitInputs.length) - 1]?.focus();
+                return;
+            }
+
             event.target.value = value.slice(0, 1);
 
             if (event.target.value && index < digitInputs.length - 1) {
@@ -335,25 +648,29 @@ document.addEventListener("DOMContentLoaded", async () => {
                 return;
             }
 
+            if (isLocalSmsDemo && code !== LOCAL_SMS_TEST_CODE) {
+                showToast(`Código de teste incorreto. Use ${LOCAL_SMS_TEST_CODE}.`, true);
+                return;
+            }
+
             submitBtn.disabled = true;
             submitBtn.textContent = "Verificando...";
 
             try {
-                const credential = PhoneAuthProvider.credential(
-                    verificationId,
-                    code
-                );
+                if (!isLocalSmsDemo) {
+                    const credential = PhoneAuthProvider.credential(
+                        verificationId,
+                        code
+                    );
 
-                const assertion =
-                    PhoneMultiFactorGenerator.assertion(credential);
+                    const assertion =
+                        PhoneMultiFactorGenerator.assertion(credential);
 
-                await multiFactor(user).enroll(assertion, "Telefone");
+                    await multiFactor(currentUser).enroll(assertion, "Telefone");
+                    await currentUser.reload();
+                }
 
-                showToast("Telefone vinculado com sucesso!");
-
-                setTimeout(() => {
-                    window.location.assign("dashboard.html");
-                }, 1000);
+                showVerificationSuccess();
 
             } catch (error) {
                 console.error("Erro na validação MFA:", error);
@@ -373,7 +690,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.textContent = "Submit";
+                submitBtn.textContent = "Verificar código";
             }
         });
     }

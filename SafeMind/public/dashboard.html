@@ -4,97 +4,435 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SafeMind - Dashboard</title>
-    <link rel="stylesheet" href="css/global.css">
+
+    <!-- Folhas de Estilo -->
     <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/mobile-shell.css">
 </head>
 <body>
 
-    <main class="auth-container dashboard-layout">
-        
-        <header class="dashboard-header">
-            <button class="menu-hamburger-btn" aria-label="Abrir Menu">
-                <span></span>
-                <span></span>
-                <span></span>
+    <!-- Ondas Orgânicas no Fundo (Background Waves fiéis às imagens) -->
+    <div class="background-waves" aria-hidden="true">
+        <!-- Onda Superior Esquerda -->
+        <svg class="wave-shape wave-1" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,80 C160,190 280,30 500,140 L500,0 L0,0 Z"></path>
+        </svg>
+
+        <!-- Onda Central Direita -->
+        <svg class="wave-shape wave-2" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+            <path d="M500,140 C340,240 200,180 0,380 L0,500 L500,500 Z"></path>
+        </svg>
+
+        <!-- Onda Inferior Esquerda -->
+        <svg class="wave-shape wave-3" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,300 C200,220 340,390 500,270 L500,500 L0,500 Z"></path>
+        </svg>
+    </div>
+
+    <!-- Container Principal do Aplicativo -->
+    <main class="app-container">
+
+        <!-- TELA DO DASHBOARD PRINCIPAL -->
+        <div id="dashboard-view" class="view-screen">
+
+        <!-- Top Header com Menu Hambúrguer -->
+        <header class="top-header">
+            <button class="menu-toggle-btn" id="menu-toggle" aria-label="Abrir Menu">
+                <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="8" y1="5.5" x2="22" y2="5.5"></line>
+                    <line x1="8" y1="12" x2="22" y2="12"></line>
+                    <line x1="8" y1="18.5" x2="22" y2="18.5"></line>
+                    <circle cx="3.5" cy="5.5" r="1.5" fill="currentColor"></circle>
+                    <circle cx="3.5" cy="12" r="1.5" fill="currentColor"></circle>
+                    <circle cx="3.5" cy="18.5" r="1.5" fill="currentColor"></circle>
+                </svg>
             </button>
         </header>
 
-        <section class="welcome-section">
-            <h1 class="welcome-title">Olá <span id="welcome-name">usuário</span> 👋</h1>
-            <p class="welcome-subtitle">Que bom te ver por aqui!</p>
+        <!-- Seção de Boas-Vindas: Ícone do Cérebro Rosa + Saudação -->
+        <section class="greeting-section">
+            <div class="brain-avatar-wrapper">
+                <img src="assets/icons/Brain.png" alt="SafeMind Brain" class="brain-avatar-img" id="brain-avatar">
+                <div class="brain-shadow"></div>
+            </div>
+            <div class="greeting-text-group">
+                <h1 class="greeting-title">Bom dia <span id="welcome-name">usuário</span></h1>
+                <p class="greeting-subtitle">Como você está?</p>
+            </div>
         </section>
 
-        <section class="mood-card">
-            <div class="mood-emojis-container">
-                <button class="mood-btn mood-feliz" aria-label="Sentindo-se Feliz">
-                    <span class="emoji">😁</span>
-                    <span class="mood-label">FELIZ</span>
+        <!-- Área de Interação e Seleção de Humor -->
+        <section class="mood-selection-area" id="mood-section">
+
+            <!-- ESTADO 1: Lista das 4 opções (Imagem 2) -->
+            <div class="mood-options-list" id="mood-options-container">
+                <button type="button" class="mood-option-card" data-mood="Estou muito mal">
+                    Estou muito mal
                 </button>
-                <button class="mood-btn mood-bem" aria-label="Sentindo-se Bem">
-                    <span class="emoji">😀</span>
-                    <span class="mood-label">BEM</span>
+                <button type="button" class="mood-option-card" data-mood="Estou mal">
+                    Estou mal
                 </button>
-                <button class="mood-btn mood-medio" aria-label="Sentindo-se Médio">
-                    <span class="emoji">😐</span>
-                    <span class="mood-label">MÉDIO</span>
+                <button type="button" class="mood-option-card" data-mood="Estou bem">
+                    Estou bem
                 </button>
-                <button class="mood-btn mood-mal" aria-label="Sentindo-se Mal">
-                    <span class="emoji">🙁</span>
-                    <span class="mood-label">MAL</span>
-                </button>
-                <button class="mood-btn mood-triste" aria-label="Sentindo-se Triste">
-                    <span class="emoji">😢</span>
-                    <span class="mood-label">TRISTE</span>
+                <button type="button" class="mood-option-card" data-mood="Estou muito bem">
+                    Estou muito bem
                 </button>
             </div>
-            <p class="mood-instruction">COMO VOCÊ SE SENTE HOJE?</p>
+
+            <!-- ESTADO 2: Card Selecionado em foco (Imagem 1) -->
+            <div class="mood-selected-focus" id="mood-selected-container" style="display: none;">
+                <div class="selected-card-pill" id="selected-pill-card" title="Clique para alterar seu humor">
+                    <span id="selected-mood-text">Estou muito mal</span>
+                    <button type="button" class="change-mood-btn" id="btn-change-mood" aria-label="Trocar resposta">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                            <path d="M3 3v5h5"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
         </section>
 
-        <nav class="actions-menu">
-            <a href="desabafar.html" style="text-decoration: none; display: block; width: 100%;">
-                <button class="menu-item-btn">Preciso Desabafar</button>
-            </a>            
-            <a href="ansiedade.html" style="text-decoration: none; display: block; width: 100%;">
-                <button class="menu-item-btn">Ansiedade</button>
-            </a>            
-            <a href="relatório.html" style="text-decoration: none; display: block; width: 100%;">
-                <button class="menu-item-btn">Relatório Mensal</button>
-            </a>
-        </nav>
+        <!-- SEGUNDA PARTE (Aparece após responder à pergunta - Imagem 1) -->
+        <div id="details-section" style="display: none;">
 
-        <section class="sos-section" style="display: flex; justify-content: center; width: 100%;">
-            <a href="sos.html" style="text-decoration: none; display: flex; justify-content: center; width: 100%; max-width: 350px; margin: 0 auto;">
-                <button class="sos-btn" style="width: 100%;">S.O.S</button>
-            </a>
-        </section>
+            <!-- Pergunta de acompanhamento -->
+            <h2 class="follow-up-question-title">
+                O que te ajudaria hoje para melhorar seu dia?
+            </h2>
 
-        <footer class="bottom-nav">
-            <a href="dashboard.html" class="nav-item active" style="text-decoration: none;">
-                <span class="nav-icon">🏠</span>
-                <span class="nav-text">início</span>
-            </a>
-            <a href="musica.html" class="nav-item" style="text-decoration: none;">
-                <span class="nav-icon">🎵</span>
-                <span class="nav-text">música</span>
-            </a>
-            <a href="agendar.html" class="nav-item" style="text-decoration: none;">
-                <span class="nav-icon">🛌</span>
-                <span class="nav-text">Agendar</span>
-            </a>
-            <a href="perfil.html" class="nav-item" style="text-decoration: none;">
-                <span class="nav-icon">👤</span>
-                <span class="nav-text">perfil</span>
-            </a>
-        </footer>
+            <!-- Carrossel 3D Stacked (carousel-07) -->
+            <div class="stacked-carousel-container" id="stacked-carousel">
+                <!-- Superfície invisível para drag e swipe -->
+                <button
+                    type="button"
+                    class="carousel-drag-surface"
+                    id="carousel-drag-surface"
+                    aria-label="Carrossel de atividades. Use os indicadores para escolher uma atividade."
+                ></button>
+
+                <!-- Cards do Carrossel inseridos dinamicamente pelo js/dashboard.js -->
+                <div id="carousel-cards-wrapper"></div>
+            </div>
+
+            <!-- Indicadores de bolinhas do carrossel -->
+            <div class="carousel-dots" id="carousel-dots"></div>
+
+            <!-- Seção do Relatório Semanal (Calendário Doodle + Infográfico com Animações) -->
+            <section class="weekly-report-section">
+                <div class="weekly-title-row">
+                    <h3 class="weekly-report-title">Relatório Semanal</h3>
+                    <button type="button" class="toggle-infographic-btn" id="btn-toggle-infographic" aria-label="Ver Infográfico">
+                        <svg class="chart-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                        </svg>
+                        <span>Insights</span>
+                    </button>
+                </div>
+
+                <!-- Calendário Doodle Fiel ao Desenho -->
+                <div class="weekly-calendar-card">
+                    <div class="weekly-grid-table">
+                        <!-- Linha de Cabeçalho dos Dias (S, M, T, W, T, F, S) -->
+                        <div class="weekly-days-row">
+                            <div class="day-header-cell" data-day="0">S</div>
+                            <div class="day-header-cell" data-day="1">M</div>
+                            <div class="day-header-cell" data-day="2">T</div>
+                            <div class="day-header-cell" data-day="3">W</div>
+                            <div class="day-header-cell" data-day="4">T</div>
+                            <div class="day-header-cell" data-day="5">F</div>
+                            <div class="day-header-cell" data-day="6">S</div>
+                        </div>
+
+                        <!-- Linha dos Espaços para Marcação Semanal -->
+                        <div class="weekly-slots-row" id="weekly-slots-container">
+                            <div class="day-slot-cell" data-day="0"></div>
+                            <div class="day-slot-cell" data-day="1"></div>
+                            <div class="day-slot-cell" data-day="2"></div>
+                            <div class="day-slot-cell" data-day="3"></div>
+                            <div class="day-slot-cell" data-day="4"></div>
+                            <div class="day-slot-cell" data-day="5"></div>
+                            <div class="day-slot-cell" data-day="6"></div>
+                        </div>
+                    </div>
+
+                    <!-- Dobra estilizada no canto inferior direito (Dog-ear doodle) -->
+                    <div class="dog-ear-corner" aria-hidden="true">
+                        <div class="dog-ear-shadow"></div>
+                        <div class="dog-ear-fold"></div>
+                    </div>
+                </div>
+
+                <!-- Card de Infográfico Semanal Animado -->
+                <div class="infographic-container" id="infographic-container">
+                    <div class="infographic-header">
+                        <div class="infographic-score-badge">
+                            <span class="score-number" id="info-score-num">--</span>
+                            <span class="score-label">Equilíbrio Semanal</span>
+                        </div>
+                        <div class="infographic-summary-text" id="info-summary-text">
+                            Acompanhe a oscilação do seu bem-estar ao longo dos dias
+                        </div>
+                    </div>
+
+                    <!-- Gráfico em Curva Animada SVG com Efeito de Preenchimento -->
+                    <div class="infographic-chart-wrapper">
+                        <svg class="mood-wave-chart" viewBox="0 0 320 90" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="chartGlow" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#a496ca" stop-opacity="0.45" />
+                                    <stop offset="100%" stop-color="#a496ca" stop-opacity="0.0" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Área sombreada sob a curva -->
+                            <path class="chart-area-path" id="chart-area-path" d="" fill="url(#chartGlow)" />
+                            <!-- Linha animada do gráfico -->
+                            <path class="chart-line-path" id="chart-line-path" d="" fill="none" stroke="#8d7cb5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                            <!-- Pontos dos dias -->
+                            <g id="chart-points-group"></g>
+                        </svg>
+                        <div class="chart-days-labels">
+                            <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+                        </div>
+                    </div>
+
+                    <!-- Métricas Animadas (Barras de Distribuição do Humor) -->
+                    <div class="mood-distribution-metrics">
+                        <div class="metric-item">
+                            <div class="metric-info">
+                                <span class="metric-dot dot-great"></span>
+                                <span class="metric-name">Muito bem</span>
+                                <span class="metric-val" id="metric-great-val">0 dias</span>
+                            </div>
+                            <div class="metric-bar-bg"><div class="metric-bar-fill bar-great" id="bar-great"></div></div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-info">
+                                <span class="metric-dot dot-good"></span>
+                                <span class="metric-name">Bem</span>
+                                <span class="metric-val" id="metric-good-val">0 dias</span>
+                            </div>
+                            <div class="metric-bar-bg"><div class="metric-bar-fill bar-good" id="bar-good"></div></div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-info">
+                                <span class="metric-dot dot-bad"></span>
+                                <span class="metric-name">Mal / Muito mal</span>
+                                <span class="metric-val" id="metric-bad-val">0 dias</span>
+                            </div>
+                            <div class="metric-bar-bg"><div class="metric-bar-fill bar-bad" id="bar-bad"></div></div>
+                        </div>
+                    </div>
+
+                    <!-- Mensagem de Apoio Positivo Personalizada -->
+                    <div class="infographic-footer-tip" id="info-footer-tip">
+                        <span class="tip-sparkle">✨</span>
+                        <span id="tip-text">Você está cuidando da sua mente. Continue expressando suas emoções!</span>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+        </div>
+        <!-- FIM DO DASHBOARD VIEW -->
+
+        <!-- TELA DO PERFIL (Referência visual na identidade SafeMind) -->
+        <div id="profile-view" class="view-screen" style="display: none;">
+            <div class="profile-screen-container">
+
+                <!-- Header Topo do Perfil com Menu Hambúrguer -->
+                <header class="top-header">
+                    <button class="menu-toggle-btn" id="profile-menu-toggle" aria-label="Abrir Menu">
+                        <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="8" y1="5.5" x2="22" y2="5.5"></line>
+                            <line x1="8" y1="12" x2="22" y2="12"></line>
+                            <line x1="8" y1="18.5" x2="22" y2="18.5"></line>
+                            <circle cx="3.5" cy="5.5" r="1.5" fill="currentColor"></circle>
+                            <circle cx="3.5" cy="12" r="1.5" fill="currentColor"></circle>
+                            <circle cx="3.5" cy="18.5" r="1.5" fill="currentColor"></circle>
+                        </svg>
+                    </button>
+                </header>
+
+                <!-- Hero do Perfil: Avatar + Nome + Função -->
+                <div class="profile-hero-card">
+                    <div class="profile-avatar-wrapper">
+                        <img
+                            src="assets/icons/Brain.png"
+                            alt="Símbolo SafeMind"
+                            class="profile-avatar-img"
+                            id="user-avatar-img"
+                        >
+                        <a href="perfil.html" class="avatar-edit-badge" title="Trocar foto de perfil" aria-label="Abrir perfil para trocar foto">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 20h9"></path>
+                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="profile-identity-group">
+                        <h2 class="profile-name-title" id="profile-display-name">Usuário</h2>
+                        <p class="profile-role-subtitle" id="profile-display-role">Membro SafeMind</p>
+                    </div>
+                </div>
+
+                <!-- Faixa com Ondas Curvas Fluidas (Swoosh Waves na Paleta SafeMind) -->
+                <div class="profile-wave-banner" aria-hidden="true">
+                    <svg class="profile-swoosh-svg" viewBox="0 0 420 72" preserveAspectRatio="none">
+                        <defs>
+                            <!-- Gradiente 1 SafeMind: Lilás a Roxo Vibrante -->
+                            <linearGradient id="waveGradBack" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#bd99b9" />
+                                <stop offset="100%" stop-color="#643f6c" />
+                            </linearGradient>
+                            <!-- Gradiente 2 SafeMind: Lavanda Suave a Violeta -->
+                            <linearGradient id="waveGradFront" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#b4b3d8" />
+                                <stop offset="50%" stop-color="#bd99b9" />
+                                <stop offset="100%" stop-color="#a496ca" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Onda de Fundo Mais Profunda -->
+                        <path d="M0,28 C120,68 280,6 420,44 L420,72 L0,72 Z" fill="url(#waveGradBack)" opacity="0.95" />
+                        <!-- Onda da Frente Fluida -->
+                        <path d="M0,42 C140,8 260,62 420,24 L420,72 L0,72 Z" fill="url(#waveGradFront)" />
+                    </svg>
+                </div>
+
+                <!-- Lista de Menus do Perfil (Fiel à imagem de referência) -->
+                <div class="profile-menu-list">
+
+                    <!-- 1. My Profile -->
+                    <a href="editar-perfil.html" class="profile-menu-item">
+                        <div class="menu-item-icon-wrapper">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                        <span class="menu-item-label">Meu perfil</span>
+                    </a>
+
+                    <!-- 2. Messages (com Badge) -->
+                    <a href="javascript:void(0)" class="profile-menu-item">
+                        <div class="menu-item-icon-wrapper">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </div>
+                        <span class="menu-item-label">Messages</span>
+                        <span class="menu-unread-badge">7</span>
+                    </a>
+
+                    <!-- 3. Favourites -->
+                    <a href="javascript:void(0)" class="profile-menu-item">
+                        <div class="menu-item-icon-wrapper">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </div>
+                        <span class="menu-item-label">Favourites</span>
+                    </a>
+
+                    <!-- 4. Location (Destacado na imagem de referência com tom SafeMind) -->
+                    <a href="javascript:void(0)" class="profile-menu-item highlighted-item">
+                        <div class="menu-item-icon-wrapper">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </div>
+                        <span class="menu-item-label">Location</span>
+                    </a>
+
+                    <!-- 5. Settings -->
+                    <a href="javascript:void(0)" class="profile-menu-item">
+                        <div class="menu-item-icon-wrapper">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                            </svg>
+                        </div>
+                        <span class="menu-item-label">Settings</span>
+                    </a>
+
+                </div>
+
+                <!-- Divisor e Botão de Logout -->
+                <hr class="profile-divider">
+
+                <button type="button" class="profile-logout-btn" id="btn-profile-logout">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span>Logout</span>
+                </button>
+
+            </div>
+        </div>
+        <!-- FIM DO PROFILE VIEW -->
 
     </main>
 
-    <script src="js/auth.js"></script>
+    <!-- Barra de Navegação Inferior Flutuante -->
+    <nav class="bottom-nav-container" aria-label="Navegação do Aplicativo">
+        <div class="bottom-nav-bar">
+            <!-- Botão Home com Ícone Animado (Roof, House, Door) -->
+            <button class="nav-tab-btn active" id="tab-home" aria-label="Início" aria-current="page">
+                <svg class="nav-icon-home-animated" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                    <path class="icon-roof" d="M5 12l-2 0l9 -9l9 9l-2 0"></path>
+                    <path class="icon-house" d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"></path>
+                    <path class="icon-door" d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"></path>
+                </svg>
+                <span class="nav-tab-label">Início</span>
+            </button>
 
-    <!-- Firebase: proteção de rota + nome do usuário -->
+            <!-- Botão Central Cérebro / SafeMind -->
+            <button class="nav-tab-btn therapy-nav-tab" id="tab-safemind" type="button" data-nav-href="agendar.html" aria-label="Agende sua Terapia">
+                <div class="nav-brain-badge">
+                    <svg class="nav-icon-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.04Z"></path>
+                        <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.04Z"></path>
+                    </svg>
+                </div>
+                <span class="nav-tab-label">Terapia</span>
+            </button>
+
+            <!-- Botão Perfil -->
+            <button class="nav-tab-btn" id="tab-profile" data-nav-href="perfil.html" aria-label="Perfil">
+                <svg class="nav-icon-user" viewBox="0 0 24 24">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path>
+                </svg>
+                <span class="nav-tab-label">Perfil</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Script de Interatividade e Animações -->
+    <script src="js/nav-animation.js"></script>
+    <script src="js/dashboard.js"></script>
     <script type="module">
-        import { requireAuth } from './js/auth-firebase.js';
+        import { requireAuth, logoutUser } from './js/auth-firebase.js';
+
         requireAuth();
+
+        const logoutButton = document.getElementById('btn-profile-logout');
+        if (logoutButton) {
+            logoutButton.addEventListener('click', () => {
+                if (confirm('Deseja realmente sair da sua conta SafeMind?')) {
+                    logoutUser();
+                }
+            });
+        }
     </script>
 </body>
 </html>
