@@ -1,0 +1,160 @@
+/* Sininho e item do perfil */
+[data-sm-notifications][hidden],
+[data-sm-notify-count][hidden] {
+    display: none !important;
+}
+
+.sm-notify-bell {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-inline-start: auto;
+    flex-shrink: 0;
+    border: 1px solid #e1d6eb;
+    border-radius: 50%;
+    background: #f5effa;
+    color: #553460;
+    cursor: pointer;
+}
+
+.sm-notify-bell:hover {
+    background: #ece1f5;
+}
+
+.sm-notify-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: #713d86;
+    color: #fff;
+    font: 700 10px/16px system-ui, sans-serif;
+    text-align: center;
+}
+
+button.profile-menu-item[data-sm-notifications] {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: left;
+}
+
+button.profile-menu-item[data-sm-notifications]:hover {
+    background: #f4eff9;
+}
+
+.profile-menu-item [data-sm-notify-count] {
+    display: inline-grid;
+    min-width: 22px;
+    height: 22px;
+    padding-inline: 4px;
+    place-items: center;
+    border-radius: 999px;
+    background: #713d86;
+    color: #fff;
+    font: 700 11px system-ui, sans-serif;
+}
+
+/* Painel compartilhado pelo dashboard e pelo perfil */
+.sm-notify-dialog {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: min(calc(100% - 32px), 440px);
+    max-width: none;
+    max-height: 85vh;
+    max-height: 85dvh;
+    margin: auto;
+    padding: 20px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid #dfd4ea;
+    border-radius: 22px;
+    background: #fff;
+    color: #342b36;
+    box-shadow: 0 18px 52px #2d123d40;
+    font: 1rem/1.45 system-ui, sans-serif;
+}
+
+.sm-notify-dialog::backdrop {
+    background: #26192e80;
+}
+
+.sm-notify-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.sm-notify-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.sm-notify-dialog button {
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 1px solid #e1d6eb;
+    border-radius: 12px;
+    background: #f5effa;
+    color: #553460;
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.sm-notify-dialog button:disabled {
+    opacity: .6;
+    cursor: default;
+}
+
+[data-sm-notifications]:focus-visible,
+.sm-notify-dialog button:focus-visible {
+    outline: 2px solid #713d86;
+    outline-offset: 3px;
+}
+
+.sm-notify-intro {
+    margin: 0 0 14px;
+    color: #62596b;
+    font-size: .88rem;
+}
+
+.sm-notify-list {
+    display: grid;
+    gap: 8px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sm-notify-item {
+    padding: 12px;
+    border: 1px solid #e8e1ee;
+    border-radius: 12px;
+    background: #faf8fc;
+}
+
+.sm-notify-item[data-unread="true"] {
+    border-inline-start: 4px solid #8f5ca6;
+}
+
+.sm-notify-item p {
+    margin: 4px 0 0;
+    font-size: .9rem;
+}
+
+.sm-notify-meta {
+    color: #62596b;
+    font-size: .78rem;
+}

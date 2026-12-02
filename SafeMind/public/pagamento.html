@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <script src="js/bottom-nav.js"></script>
+<head>
+    <script src="https://myhub.ia.br/canvas-vendor/tailwind.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f3fc">
+  <title>Planos e assinaturas | SafeMind</title>
+
+  <!--
+    INTEGRAÇÃO NO PROJETO
+    1. Salve este arquivo como pagamentos.html, ao lado de agendar.html.
+    2. No dashboard e nos demais pontos de entrada de "Agendar terapia",
+       altere o destino de agendar.html para pagamentos.html.
+    3. Mantenha agendar.html como destino final. Não adicione um redirecionamento
+       de agendar.html para pagamentos.html: isso criaria um ciclo.
+    4. Para ativar Animate.css, instale com npm install animate.css e copie
+       node_modules/animate.css/animate.min.css para css/vendor/animate.min.css.
+       No projeto, descomente o link abaixo. Sem a biblioteca, as animações
+       nativas já incluídas funcionam no preview e no site.
+    5. O checkout é apenas demonstrativo. Não usa Stripe, servidor ou dados reais
+       de cartão. Ao concluir a simulação, abre agendar.html na mesma pasta.
+  -->
+  <!-- <link rel="stylesheet" href="css/vendor/animate.min.css"> -->
+
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #21162d;
+      --muted: #62596d;
+      --violet: #7137a8;
+      --violet-dark: #542486;
+      --line: #e7deee;
+      --surface: #fcfaff;
+      --purple-gradient: linear-gradient(165deg, #9a59d2, #7a3ab3 55%, #632c9d);
+      --shadow: 0 14px 30px #45245a13, 0 2px 5px #45245a08;
+      --body-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --title-font: ui-rounded, "Arial Rounded MT Bold", "Trebuchet MS", var(--body-font);
+      --animate-duration: .65s;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 0;
+      background: #f7f3fc;
+      color: var(--ink);
+      font: 1rem/1.45 var(--body-font);
+    }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid #8341ba;
+      outline-offset: 4px;
+    }
+    [hidden] { display: none !important; }
+    .icon {
+      width: 24px;
+      height: 24px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .symbol-bank { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* A página mantém a proporção de celular mesmo no preview desktop. */
+    .page {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      max-width: 440px;
+      min-height: 100svh;
+      margin-inline: auto;
+      padding: max(17px, env(safe-area-inset-top, 0px)) 0 calc(99px + env(safe-area-inset-bottom, 0px));
+      overflow: clip;
+      background: #f7f3fc;
+    }
+    .page::before, .page::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset-inline: 0;
+      pointer-events: none;
+    }
+    .page::before {
+      top: 0;
+      height: 390px;
+      background:
+        radial-gradient(ellipse at 92% -12%, #e8ddf8 0 22%, transparent 22.3%),
+        radial-gradient(ellipse at 28% -44%, #f1e9fb 0 59%, transparent 59.4%),
+        radial-gradient(ellipse at 49% 40%, #fff9 0, transparent 70%);
+    }
+    .page::after {
+      bottom: 0;
+      height: 180px;
+      background:
+        radial-gradient(ellipse at -7% 117%, #c7adeb 0 25%, transparent 25.4%),
+        radial-gradient(ellipse at 109% 120%, #ccb0ef 0 30%, transparent 30.4%),
+        radial-gradient(ellipse at -9% 125%, #e5d6f8 0 35%, transparent 35.4%),
+        radial-gradient(ellipse at 110% 130%, #e4d3f7 0 44%, transparent 44.4%);
+    }
+    .shell { width: 100%; }
+    .hero { position: relative; padding-inline: 57px; text-align: center; }
+    .top-actions {
+      position: absolute;
+      top: 0;
+      left: clamp(10px, 4vw, 17px);
+      display: grid;
+      gap: 7px;
+      z-index: 3;
+    }
+    .round-action {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      transition: background .2s, transform .2s;
+    }
+    .round-action:hover { background: #ecdef7; }
+    .round-action:active { transform: scale(.95); }
+    .back { background: #eee2f8; }
+    .menu-panel {
+      position: absolute;
+      z-index: 4;
+      top: 52px;
+      left: 0;
+      min-width: 190px;
+      padding: 6px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      text-align: left;
+    }
+    .menu-panel a { display: block; padding: 10px 12px; border-radius: 10px; }
+    .menu-panel a:hover, .menu-panel a:focus-visible { background: #f5edf9; }
+    .brand-tile, .plan-icon {
+      display: grid;
+      place-items: center;
+      margin-inline: auto;
+      color: var(--violet);
+      background: linear-gradient(150deg, #e7d5f8, #f4edfc);
+    }
+    .brand-tile {
+      width: clamp(64px, 18vw, 76px);
+      aspect-ratio: 1;
+      border: 3px solid #fffc;
+      border-radius: 31%;
+      box-shadow: 0 6px 22px #7b43a814;
+    }
+    .brand-tile .icon { width: 63%; height: 63%; stroke-width: 1.25; }
+    .hero h1 {
+      margin: 8px 0 4px;
+      font-family: var(--title-font);
+      font-weight: 900;
+      font-size: clamp(1.8rem, 7.6vw, 2.3rem);
+      line-height: 1.06;
+      letter-spacing: -.045em;
+    }
+    .hero h1 span { display: block; color: var(--violet); }
+    .hero p {
+      max-width: 27ch;
+      margin: 6px auto 0;
+      color: var(--muted);
+      font-size: .94rem;
+      font-weight: 650;
+    }
+    .billing {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: min(340px, calc(100% - 36px));
+      margin: 17px auto 0;
+      padding: 5px;
+      border: 1px solid #fffc;
+      border-radius: 999px;
+      background: #efebf6;
+      box-shadow: 0 6px 15px #512b7110;
+    }
+    .billing::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 5px auto 5px 5px;
+      width: calc(50% - 5px);
+      border-radius: inherit;
+      background: var(--purple-gradient);
+      box-shadow: inset 0 1px 1px #ffffff48, 0 2px 7px #5a2b8928;
+      transition: transform .35s cubic-bezier(.2,.75,.3,1);
+    }
+    .billing[data-cycle="annual"]::before { transform: translateX(100%); }
+    .billing button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(5px, 1.5vw, 12px);
+      min-height: 46px;
+      padding: 0 5px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #59476b;
+      font-weight: 850;
+    }
+    .billing button[aria-pressed="true"] { color: #fff; }
+    .discount {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e3cff6;
+      color: #542486;
+      font-size: .76rem;
+      white-space: nowrap;
+    }
+
+    .plans {
+      --card-width: min(84%, 356px);
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: var(--card-width);
+      justify-content: start;
+      gap: 12px;
+      padding: 25px calc((100% - var(--card-width)) / 2) 16px;
+      margin-top: 12px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .plans::-webkit-scrollbar { display: none; }
+    .plan {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 19px clamp(15px, 5vw, 20px) 21px;
+      scroll-snap-align: center;
+      border: 1px solid var(--line);
+      border-radius: 29px;
+      background: linear-gradient(154deg, #ffffffdf, #faf7fdf5);
+      box-shadow: var(--shadow);
+      transition: box-shadow .25s, border-color .25s;
+    }
+    .plan:hover { box-shadow: 0 16px 36px #5f2b7a23; }
+    .plan.featured {
+      border: 2px solid #8041b8;
+      background: linear-gradient(157deg, #fffaff, #f4eafb);
+      box-shadow: 0 14px 30px #813db32e, inset 0 0 23px #fdf9ffc9;
+    }
+    .popular {
+      position: absolute;
+      inset: 0 auto auto 50%;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      transform: translate(-50%, -52%);
+      border-radius: 999px;
+      background: var(--purple-gradient);
+      color: white;
+      font-weight: 800;
+      font-size: .8rem;
+      white-space: nowrap;
+      box-shadow: 0 5px 10px #7137a833;
+    }
+    .popular .icon { width: 19px; height: 19px; }
+    .plan-header { min-height: 118px; text-align: center; }
+    .plan-icon { width: 54px; height: 54px; border-radius: 18px; }
+    .plan-icon .icon { width: 33px; height: 33px; stroke-width: 1.45; }
+    .plan:first-child .plan-icon {
+      color: #3b284e;
+      background: linear-gradient(150deg, #eee9f4, #f8f4fb);
+    }
+    .plan h3 {
+      margin: 9px 0 4px;
+      font: 900 clamp(1.55rem, 6.8vw, 1.85rem)/1.05 var(--title-font);
+      letter-spacing: -.055em;
+    }
+    .plan-header p { max-width: 25ch; margin: 0 auto; font-size: .9rem; }
+    .price { display: grid; justify-items: center; gap: 4px; margin: 10px 0 14px; }
+    .price-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font: 900 clamp(2rem, 9vw, 2.6rem)/1 var(--title-font);
+      letter-spacing: -.05em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .currency { align-self: start; margin-top: .15em; font-size: .48em; letter-spacing: -.02em; }
+    .price-unit { align-self: end; margin-bottom: -.18em; color: var(--muted); font-size: .33em; letter-spacing: 0; }
+    .billing-detail { min-height: 1.2rem; margin: 0; color: var(--muted); font-size: .77rem; text-align: center; }
+    .features {
+      display: grid;
+      align-content: start;
+      gap: 7px;
+      margin: 0 0 19px;
+      padding: 0;
+      list-style: none;
+      font-size: .88rem;
+    }
+    .features li { display: flex; align-items: flex-start; gap: 10px; }
+    .features .icon { width: 20px; height: 20px; color: var(--violet); }
+    .features .unavailable, .features .unavailable .icon { color: #706578; }
+    .subscribe {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      min-height: 50px;
+      margin-top: auto;
+      padding: 7px 11px;
+      border: 1px solid #65586f;
+      border-radius: 999px;
+      background: transparent;
+      font-weight: 850;
+      transition: background .2s, transform .2s, box-shadow .2s;
+    }
+    .subscribe:hover { background: #f0e7f8; }
+    .subscribe:active { transform: scale(.98); }
+    .subscribe .icon { width: 19px; height: 19px; }
+    .primary {
+      border: 1px solid #7137a8;
+      background: var(--purple-gradient);
+      color: #fff;
+      box-shadow: inset 0 1px 0 #ffffff45, 0 5px 10px #69369c29;
+    }
+    .primary:hover { background: linear-gradient(160deg, #8b4ac4, #5c268e); }
+    .carousel-pagination { display: flex; justify-content: center; gap: 2px; }
+    .carousel-pagination button {
+      display: grid;
+      place-items: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+    }
+    .carousel-pagination button::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #bfa8ce;
+      transition: width .22s, background .22s;
+    }
+    .carousel-pagination button[aria-current="true"]::before { width: 23px; background: #7737af; }
+
+    .trust {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: calc(100% - 26px);
+      margin: 8px auto 0;
+      padding: 0;
+      list-style: none;
+    }
+    .trust li {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 0 5px;
+      text-align: center;
+    }
+    .trust li + li { border-left: 1px solid #ddd3e7; }
+    .trust .icon { width: 25px; height: 25px; color: #65368e; }
+    .trust strong, .trust span { display: block; font-size: .7rem; }
+    .trust span { color: var(--muted); }
+    .terms {
+      width: min(calc(100% - 36px), 700px);
+      margin: 20px auto 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: .75rem;
+    }
+    .bottom-nav {
+      position: fixed;
+      z-index: 5;
+      bottom: max(10px, env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+      width: min(calc(100% - 32px), 408px);
+      min-height: 62px;
+      padding: 4px 16px;
+      border: 1px solid #fff;
+      border-radius: 999px;
+      background: #fffc;
+      box-shadow: 0 12px 28px #44235f22;
+      backdrop-filter: blur(12px);
+    }
+    .bottom-nav a { display: grid; place-items: center; width: 46px; height: 46px; margin: auto; border-radius: 50%; }
+    .bottom-nav .icon { width: 24px; height: 24px; }
+    .bottom-nav a:not([aria-current]):hover { background: #f1e9f8; }
+    .bottom-nav [aria-current] { background: #21182b; color: white; box-shadow: 0 4px 12px #21182b38; }
+
+    #checkout {
+      box-sizing: border-box;
+      position: fixed;
+      inset: 0;
+      width: min(calc(100% - 28px), 435px);
+      max-width: none;
+      height: fit-content;
+      max-height: calc(100vh - 28px);
+      max-height: calc(100dvh - 28px);
+      margin: auto;
+      padding: 16px clamp(14px, 5vw, 27px) 22px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      overflow-wrap: anywhere;
+      border: 1px solid #d9c4ec;
+      border-radius: 26px;
+      background: var(--surface);
+      color: var(--ink);
+      text-align: center;
+      box-shadow: 0 24px 64px #20132848;
+    }
+    #checkout::backdrop { background: #2516328c; backdrop-filter: blur(4px); }
+    #checkout[open] { animation: dialog-in .24s ease-out both; }
+    #checkout .dialog-top { position: relative; padding-top: 44px; }
+    #checkout .dialog-top > form { position: absolute; top: 0; right: 0; margin: 0; }
+    #checkout .dialog-top .round-action {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      background: #f5edf9;
+    }
+    #checkout .dialog-top .round-action:hover { background: #ecdef7; }
+    #checkout button:focus-visible { outline-offset: 2px; }
+    .dialog-kicker { margin: 0 0 6px; color: var(--violet); font-size: .74rem; font-weight: 850; letter-spacing: .09em; text-transform: uppercase; }
+    #checkout h2 { margin: 0; font: 900 clamp(1.45rem, 6vw, 1.75rem)/1.15 var(--title-font); }
+    .order-summary {
+      margin: 16px 0 12px;
+      padding: 13px 12px;
+      border: 1px solid #e5d4f3;
+      border-radius: 15px;
+      background: #f2e8fa;
+      font-weight: 800;
+    }
+    .dialog-note { max-width: 38ch; margin: 0 auto 19px; color: var(--muted); font-size: .91rem; line-height: 1.55; }
+
+    #checkout .dialog-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; }
+    #checkout .dialog-actions form { min-width: 0; margin: 0; }
+    #checkout .dialog-actions button {
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+      text-align: center;
+      white-space: normal;
+    }
+    #checkout .dialog-actions .subscribe { gap: clamp(5px, 2vw, 10px); }
+    #checkout .text-button {
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid #d9c4ec;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--violet-dark);
+      font-weight: 750;
+    }
+    #checkout .text-button:hover { background: #f2e8fa; }
+
+    .payment-card-preview {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      gap: 14px;
+      overflow: hidden;
+      width: min(100%, 300px);
+      margin: 16px auto 14px;
+      padding: 16px 18px;
+      border: 1px solid #ffffff55;
+      border-radius: 19px;
+      background: linear-gradient(130deg, #42206c, #783eb0 66%, #955ac4);
+      color: #fff;
+      text-align: left;
+      box-shadow: 0 9px 20px #562e7b40;
+      animation: dialog-in .24s ease-out both;
+    }
+    .payment-card-preview::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 210px;
+      aspect-ratio: 1;
+      top: -115px;
+      right: -74px;
+      border: 23px solid #ffffff19;
+      border-radius: 50%;
+      box-shadow: 0 0 0 22px #ffffff0e;
+      pointer-events: none;
+    }
+    .payment-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: .84rem;
+      font-weight: 800;
+    }
+    .payment-card-digits {
+      font-size: clamp(.95rem, 4.2vw, 1.18rem);
+      letter-spacing: .13em;
+    }
+    .payment-step-summary { margin: 0 0 10px; font-size: .92rem; font-weight: 800; }
+    .payment-step-status {
+      margin: 0 auto 12px;
+      max-width: 37ch;
+      color: var(--muted);
+      font-size: .88rem;
+      line-height: 1.5;
+    }
+    .payment-card-expiry {
+      display: block;
+      font-size: .72rem;
+      letter-spacing: .07em;
+    }
+    .demo-form {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      text-align: left;
+    }
+    .demo-field { display: grid; gap: 4px; min-width: 0; }
+    .demo-field label { color: var(--muted); font-size: .8rem; font-weight: 750; }
+    .demo-field select {
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 1px solid #dbcae9;
+      border-radius: 11px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 1rem;
+    }
+    .demo-field select:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+    .demo-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    #checkout .demo-fill {
+      justify-self: center;
+      min-height: 44px;
+      border: 0;
+      background: transparent;
+      color: var(--violet-dark);
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .demo-success { padding: 6px 0 0; }
+    .success-mark {
+      display: grid;
+      place-items: center;
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 16px;
+      border: 1px solid #a8d7bb;
+      border-radius: 50%;
+      background: #e4f6eb;
+      color: #19643c;
+      animation: success-pop .42s cubic-bezier(.2,.8,.3,1.25) both;
+    }
+    .success-mark .icon { width: 38px; height: 38px; stroke: #32875a; stroke-width: 2.4; }
+    .success-mark path {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+      animation: success-draw .48s .14s ease-out both;
+    }
+    @keyframes success-pop {
+      from { opacity: 0; transform: scale(.72); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes success-draw {
+      from { stroke-dashoffset: 1; }
+      to { stroke-dashoffset: 0; }
+    }
+    .demo-success .dialog-note { margin-top: 12px; }
+
+    /* Fallback nativo com classes compatíveis com Animate.css. */
+    .animate__animated { animation-duration: var(--animate-duration); animation-fill-mode: both; }
+    .animate__fadeInUp { animation-name: safemind-fade-up; animation-timing-function: cubic-bezier(.2,.75,.3,1); }
+    .plan:nth-child(2) { animation-delay: .06s; }
+    .plan:nth-child(3) { animation-delay: .12s; }
+    .price.is-updating { animation: price-change .24s ease-out both; }
+    @keyframes safemind-fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes price-change { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes dialog-in { from { opacity: 0; transform: translateY(9px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    @media (min-width: 441px) {
+      body { background: #eae2f3; }
+      .page { box-shadow: 0 0 48px #45245a1c; }
+    }
+    @media (max-width: 360px) {
+      .hero { padding-inline: 53px; }
+      .top-actions .round-action { width: 44px; height: 44px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="symbol-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- Ícone de cérebro reaproveitado do HTML de agendamento fornecido. -->
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 4.5a3 3 0 0 0-5.8 1.1 3.2 3.2 0 0 0-1.6 5.8 3.1 3.1 0 0 0 .7 5.9A3 3 0 0 0 12 19.5Zm0 0a3 3 0 0 1 5.8 1.1 3.2 3.2 0 0 1 1.6 5.8 3.1 3.1 0 0 1-.7 5.9 3 3 0 0 1-5.7 2.2ZM12 4v16M7.5 8.5a2.5 2.5 0 0 0 2.5 2.5m6.5-2.5A2.5 2.5 0 0 1 14 11m-7 3a2.5 2.5 0 0 1 3 2m7-2a2.5 2.5 0 0 0-3 2"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" fill="currentColor" stroke="none"/><path d="M4 21a8 8 0 0 1 16 0Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path stroke-width="2.3" d="M9 6h12M9 12h12M9 18h12"/><g fill="currentColor" stroke="none"><circle cx="4" cy="6" r="2"/><circle cx="4" cy="12" r="2"/><circle cx="4" cy="18" r="2"/></g></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-8m0 2C5 16 2 12 2 7c5 0 9 2 10 8Zm0-1c0-6 4-9 10-10-1 6-4 10-10 10Z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 2c1 6 3 8 8 9-5 1-7 3-8 9-1-6-3-8-8-9 5-1 7-3 8-9Zm9 0v6m-3-3h6"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="m3 7 5 4 4-6 4 6 5-4-2 12H5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="6.5" y="10.5" width="11" height="9" rx="2"/><path d="M9 10.5V8a3 3 0 0 1 6 0v2.5m-3 4v1.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5c2 2 5 3 8 3.6v5.4c0 4.5-3.2 8.1-8 10-4.8-1.9-8-5.5-8-10V6.1c3-.6 6-1.6 8-3.6Z"/><path d="m8.5 12 2.3 2.3 4.7-4.7"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.3" y="5.5" width="19.4" height="13" rx="2.5"/><path d="M2.5 10h19"/></symbol>
+    <symbol id="i-infinity" viewBox="0 0 24 24"><path d="M12 12c-2.4-3.2-3.9-4.7-6.3-4.7C3.1 7.3 2 9.4 2 12s1.1 4.7 3.7 4.7c2.4 0 3.9-1.5 6.3-4.7s3.9-4.7 6.3-4.7c2.6 0 3.7 2.1 3.7 4.7s-1.1 4.7-3.7 4.7c-2.4 0-3.9-1.5-6.3-4.7Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <div class="page">
+    <main class="shell" id="principal">
+      <header class="hero">
+        <div class="top-actions">
+          <button class="round-action" id="menu-toggle" type="button" aria-label="Menu de navegação" aria-expanded="false" aria-controls="quick-menu">
+            <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+          </button>
+          <a class="round-action back" href="dashboard.html" aria-label="Voltar ao início">
+            <svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>
+          </a>
+          <nav class="menu-panel" id="quick-menu" aria-label="Atalhos" hidden>
+            <a href="dashboard.html">Início</a>
+            <a href="#planos">Planos e pagamentos</a>
+            <a href="perfil.html">Meu perfil</a>
+          </nav>
+        </div>
+        <div class="brand-tile animate__animated animate__fadeInUp" aria-hidden="true">
+          <svg class="icon"><use href="#i-brain"/></svg>
+        </div>
+        <h1>Melhore seu <span>SafeMind</span></h1>
+        <p>Contrate um plano que faça sentido a você.</p>
+      </header>
+
+      <section id="planos" aria-labelledby="titulo-planos">
+        <h2 class="sr-only" id="titulo-planos">Escolha seu plano</h2>
+        <div class="billing" id="billing" data-cycle="monthly" role="group" aria-label="Ciclo de cobrança">
+          <button type="button" data-cycle="monthly" aria-pressed="true">Mensal</button>
+          <button type="button" data-cycle="annual" aria-pressed="false">Anual <span class="discount">−20%</span></button>
+        </div>
+        <p class="sr-only" id="billing-status" role="status"></p>
+        <div class="plans" id="plan-cards">
+          <article class="plan animate__animated animate__fadeInUp" id="basico" data-plan="basic" aria-labelledby="nome-basico">
+            <header class="plan-header">
+              <div class="plan-icon"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg></div>
+              <h3 id="nome-basico">Básico</h3>
+              <p>Bem-estar no seu dia a dia.</p>
+            </header>
+            <div class="price">
+              <div class="price-main"><span class="currency">R$</span> <span class="amount">29,90</span> <span class="price-unit">/mês</span></div>
+              <p class="billing-detail"></p>
+            </div>
+            <ul class="features" role="list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Relatórios semanais</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Exercícios de respiração</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Diário de humor</span></li>
+              <li class="unavailable"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span><span class="sr-only">Não incluído: </span>Conteúdo premium</span></li>
+            </ul>
+            <button class="subscribe" type="button" aria-haspopup="dialog">Assinar Básico</button>
+          </article>
+
+          <article class="plan featured animate__animated animate__fadeInUp" id="medio" data-plan="medium" aria-labelledby="nome-medio">
+            <span class="popular"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg>Mais escolhido</span>
+            <header class="plan-header">
+              <div class="plan-icon"><svg class="icon" aria-hidden="true"><use href="#i-brain"/></svg></div>
+              <h3 id="nome-medio">Médio</h3>
+              <p>Equilíbrio, foco e<br> mais suporte.</p>
+            </header>
+            <div class="price">
+              <div class="price-main"><span class="currency">R$</span> <span class="amount">49,90</span> <span class="price-unit">/mês</span></div>
+              <p class="billing-detail"></p>
+            </div>
+            <ul class="features" role="list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Tudo do plano Básico</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Meditações guiadas</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Planos de autocuidado</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Acompanhamento de progresso</span></li>
+            </ul>
+            <button class="subscribe primary" type="button" aria-haspopup="dialog">Assinar Médio <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </article>
+
+          <article class="plan animate__animated animate__fadeInUp" id="avancado" data-plan="advanced" aria-labelledby="nome-avancado">
+            <header class="plan-header">
+              <div class="plan-icon"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></div>
+              <h3 id="nome-avancado">Avançado</h3>
+              <p>Cuidado completo<br> para sua mente.</p>
+            </header>
+            <div class="price">
+              <div class="price-main"><span class="currency">R$</span> <span class="amount">99,90</span> <span class="price-unit">/mês</span></div>
+              <p class="billing-detail"></p>
+            </div>
+            <ul class="features" role="list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Tudo do plano Médio</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span aria-describedby="session-note">Sessões online com psicólogo*</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Plano personalizado (IA)</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Suporte prioritário</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Conteúdos exclusivos</span></li>
+            </ul>
+            <button class="subscribe" type="button" aria-haspopup="dialog">Assinar Avançado</button>
+          </article>
+        </div>
+
+        <div class="carousel-pagination" role="group" aria-label="Navegar entre os planos">
+          <button type="button" data-slide="0" aria-controls="basico" aria-label="Mostrar plano Básico"></button>
+          <button type="button" data-slide="1" aria-controls="medio" aria-label="Mostrar plano Médio" aria-current="true"></button>
+          <button type="button" data-slide="2" aria-controls="avancado" aria-label="Mostrar plano Avançado"></button>
+        </div>
+        <noscript><p class="terms">Ative o JavaScript para escolher um plano e abrir o checkout.</p></noscript>
+      </section>
+
+      <ul class="trust" role="list" aria-label="Informações da assinatura">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><strong>Modo demonstração</strong><span>Sem cobrança real.</span></div></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg><div><strong>Cartão fictício</strong><span>Sem dados reais.</span></div></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-infinity"/></svg><div><strong>Agendamento</strong><span>Após simular o pagamento.</span></div></li>
+      </ul>
+      <p class="terms" id="session-note">* As condições e a quantidade de sessões online do plano Avançado ainda não estão definidas neste protótipo.</p>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <a href="dashboard.html" aria-label="Início"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></a>
+      <a href="#planos" aria-current="page" aria-label="Terapia — planos e pagamentos"><svg class="icon" aria-hidden="true"><use href="#i-brain"/></svg></a>
+      <a href="perfil.html" aria-label="Perfil"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></a>
+    </nav>
+  </div>
+
+  <dialog id="checkout" aria-labelledby="checkout-title" aria-describedby="order-summary checkout-note">
+    <div class="dialog-top">
+      <form method="dialog">
+        <button class="round-action" type="submit" aria-label="Fechar pagamento" autofocus>
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </form>
+      <section id="checkout-review" aria-labelledby="checkout-title">
+        <p class="dialog-kicker">Pagamento com cartão</p>
+        <h2 id="checkout-title" tabindex="-1">Revise seu plano</h2>
+        <p class="order-summary" id="order-summary"></p>
+        <p class="dialog-note" id="checkout-note">Este checkout é uma demonstração. Nenhuma cobrança ou assinatura será criada. Depois da simulação, você seguirá para o agendamento.</p>
+        <div class="dialog-actions">
+          <button class="subscribe primary" id="open-card-payment" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+            Pagar com cartão
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
+          <form method="dialog"><button class="text-button" type="submit">Voltar aos planos</button></form>
+        </div>
+      </section>
+      <section id="checkout-card" aria-labelledby="card-payment-title" hidden>
+        <p class="dialog-kicker">Modo demonstração</p>
+        <h2 id="card-payment-title" tabindex="-1">Detalhes do pagamento</h2>
+        <div class="payment-card-preview" aria-hidden="true">
+          <div class="payment-card-top">
+            <span>SafeMind · Cartão fictício</span>
+            <svg class="icon"><use href="#i-card"/></svg>
+          </div>
+          <span class="payment-card-digits">•••• &nbsp; •••• &nbsp; •••• &nbsp; <span id="demo-preview-last">••••</span></span>
+          <div>
+            <span class="payment-card-expiry">VÁLIDO ATÉ <span id="demo-preview-expiry">••/••</span></span>
+            <span id="demo-preview-name">NOME DO TITULAR</span>
+          </div>
+        </div>
+        <p class="payment-step-summary" id="card-payment-summary"></p>
+        <p class="payment-step-status" id="card-payment-status">Selecione os dados fictícios abaixo ou preencha o exemplo de uma vez. Nenhum dado é enviado.</p>
+        <form id="demo-payment-form" class="demo-form">
+          <button class="demo-fill" id="fill-demo-card" type="button">Preencher com dados fictícios</button>
+          <div class="demo-field">
+            <label for="demo-number">Número do cartão</label>
+            <select id="demo-number" required>
+              <option value="">Selecione o cartão fictício</option>
+              <option value="2077">0000 0000 0000 2077</option>
+            </select>
+          </div>
+          <div class="demo-field">
+            <label for="demo-name">Nome no cartão</label>
+            <select id="demo-name" required>
+              <option value="">Selecione o titular fictício</option>
+              <option value="PESSOA DEMONSTRAÇÃO">PESSOA DEMONSTRAÇÃO</option>
+            </select>
+          </div>
+          <div class="demo-row">
+            <div class="demo-field">
+              <label for="demo-expiry">Validade</label>
+              <select id="demo-expiry" required>
+                <option value="">MM/AA</option>
+                <option value="06/30">06/30</option>
+              </select>
+            </div>
+            <div class="demo-field">
+              <label for="demo-cvv">Código de segurança</label>
+              <select id="demo-cvv" required>
+                <option value="">CVV</option>
+                <option value="000">000</option>
+              </select>
+            </div>
+          </div>
+          <div class="dialog-actions">
+            <button class="subscribe primary" type="submit">
+              Pagar
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+            <button class="text-button" id="back-to-review" type="button">Voltar à revisão</button>
+          </div>
+        </form>
+      </section>
+      <section id="checkout-success" class="demo-success" aria-labelledby="success-title" hidden>
+        <div class="success-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" focusable="false">
+            <path d="m4 12 5 5L20 6" pathLength="1"/>
+          </svg>
+        </div>
+        <p class="dialog-kicker">Simulação concluída</p>
+        <h2 id="success-title" tabindex="-1">Pagamento concluído!</h2>
+        <p class="dialog-note" id="success-note">Mais um passo para cuidar de você. Agora, escolha seu psicólogo no SafeMind. Nenhuma cobrança foi feita.</p>
+        <div class="dialog-actions">
+          <button class="subscribe primary" id="go-to-booking" type="button">
+            Ir para o agendamento
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const plans = {
+        basic: { name: "Básico", cents: 2990 },
+        medium: { name: "Médio", cents: 4990 },
+        advanced: { name: "Avançado", cents: 9990 }
+      };
+      const annualPercent = 80;
+      const cards = [...document.querySelectorAll("[data-plan]")];
+      const billing = document.querySelector("#billing");
+      const status = document.querySelector("#billing-status");
+      const dialog = document.querySelector("#checkout");
+      const summary = document.querySelector("#order-summary");
+
+      const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+      const number = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const brl = cents => money.format(cents / 100);
+      let cycle = "monthly";
+      let checkoutTrigger;
+
+      const reviewPanel = document.querySelector("#checkout-review");
+      const cardPanel = document.querySelector("#checkout-card");
+      const cardTitle = document.querySelector("#card-payment-title");
+      const cardSummary = document.querySelector("#card-payment-summary");
+      const openCard = document.querySelector("#open-card-payment");
+      const backToReview = document.querySelector("#back-to-review");
+      const demoForm = document.querySelector("#demo-payment-form");
+      const demoNumber = document.querySelector("#demo-number");
+      const demoName = document.querySelector("#demo-name");
+      const demoExpiry = document.querySelector("#demo-expiry");
+      const previewLast = document.querySelector("#demo-preview-last");
+      const previewName = document.querySelector("#demo-preview-name");
+      const previewExpiry = document.querySelector("#demo-preview-expiry");
+      const successPanel = document.querySelector("#checkout-success");
+      const successTitle = document.querySelector("#success-title");
+      let completed = false;
+      let redirectTimer;
+
+      function updateCardPreview() {
+        previewLast.textContent = demoNumber.value || "••••";
+        previewName.textContent = demoName.value || "NOME DO TITULAR";
+        previewExpiry.textContent = demoExpiry.value || "••/••";
+      }
+
+      function showReview() {
+        demoForm.reset();
+        updateCardPreview();
+        cardPanel.hidden = true;
+        successPanel.hidden = true;
+        reviewPanel.hidden = false;
+        dialog.setAttribute("aria-labelledby", "checkout-title");
+        dialog.setAttribute("aria-describedby", "order-summary checkout-note");
+      }
+
+      openCard.addEventListener("click", () => {
+        cardSummary.textContent = summary.textContent;
+        reviewPanel.hidden = true;
+        cardPanel.hidden = false;
+        dialog.setAttribute("aria-labelledby", "card-payment-title");
+        dialog.setAttribute("aria-describedby", "card-payment-summary card-payment-status");
+        cardTitle.focus({ preventScroll: true });
+        dialog.scrollTop = 0;
+      });
+
+      backToReview.addEventListener("click", () => {
+        showReview();
+        openCard.focus({ preventScroll: true });
+        dialog.scrollTop = 0;
+      });
+
+      demoForm.addEventListener("change", updateCardPreview);
+      document.querySelector("#fill-demo-card").addEventListener("click", () => {
+        demoForm.querySelectorAll("select").forEach(field => { field.selectedIndex = 1; });
+        updateCardPreview();
+        demoForm.querySelector('button[type="submit"]').focus();
+      });
+
+      demoForm.addEventListener("submit", event => {
+        event.preventDefault();
+        if (!dialog.open || completed || !demoForm.reportValidity()) return;
+        completed = true;
+        cardPanel.hidden = true;
+        successPanel.hidden = false;
+        dialog.setAttribute("aria-labelledby", "success-title");
+        dialog.setAttribute("aria-describedby", "success-note");
+        successTitle.focus({ preventScroll: true });
+        dialog.scrollTop = 0;
+        redirectTimer = setTimeout(() => dialog.close(), 4000);
+      });
+
+      document.querySelector("#go-to-booking").addEventListener("click", () => dialog.close());
+
+      function getPrices(cents) {
+        const annual = Math.round(cents * 12 * annualPercent / 100);
+        return { annual, equivalent: Math.round(annual / 12) };
+      }
+
+      billing.addEventListener("click", event => {
+        const button = event.target.closest("button[data-cycle]");
+        if (!button || cycle === button.dataset.cycle) return;
+        cycle = button.dataset.cycle;
+        billing.dataset.cycle = cycle;
+        billing.querySelectorAll("button").forEach(item => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+        const annual = cycle === "annual";
+        cards.forEach(card => {
+          const { cents } = plans[card.dataset.plan];
+          const prices = getPrices(cents);
+          card.querySelector(".amount").textContent = number.format((annual ? prices.equivalent : cents) / 100);
+          card.querySelector(".billing-detail").textContent = annual ? `Cobrado ${brl(prices.annual)} por ano` : "";
+          const price = card.querySelector(".price");
+          price.classList.remove("is-updating");
+          void price.offsetWidth;
+          price.classList.add("is-updating");
+        });
+        status.textContent = annual
+          ? "Ciclo anual selecionado. O valor em destaque equivale a um mês; o total cobrado por ano aparece abaixo."
+          : "Ciclo mensal selecionado. Os valores agora são cobrados por mês.";
+      });
+
+      cards.forEach(card => {
+        card.querySelector(".subscribe").addEventListener("click", event => {
+          const plan = card.dataset.plan;
+          const { name, cents } = plans[plan];
+          const prices = getPrices(cents);
+          summary.textContent = cycle === "annual"
+            ? `Plano ${name} · Anual · ${brl(prices.annual)} por ano`
+            : `Plano ${name} · Mensal · ${brl(cents)} por mês`;
+          checkoutTrigger = event.currentTarget;
+          showReview();
+          dialog.showModal();
+          dialog.scrollTop = 0;
+        });
+      });
+      dialog.addEventListener("close", () => {
+        clearTimeout(redirectTimer);
+        const goToBooking = completed;
+        completed = false;
+        showReview();
+        if (goToBooking) {
+          location.assign("./agendar.html");
+        } else {
+          checkoutTrigger?.focus({ preventScroll: true });
+        }
+      });
+
+      const rail = document.querySelector("#plan-cards");
+      const dots = [...document.querySelectorAll("[data-slide]")];
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+      let current = 1;
+      let frame = 0;
+      let railWidth = rail.clientWidth;
+
+      function markCurrent(index) {
+        current = index;
+        dots.forEach((dot, dotIndex) => {
+          if (dotIndex === index) dot.setAttribute("aria-current", "true");
+          else dot.removeAttribute("aria-current");
+        });
+      }
+
+      function centerCard(index, smooth) {
+        const railBox = rail.getBoundingClientRect();
+        const cardBox = cards[index].getBoundingClientRect();
+        const target = rail.scrollLeft + (cardBox.left + cardBox.width / 2) - (railBox.left + rail.clientWidth / 2);
+        rail.scrollTo({ left: target, behavior: smooth && !reducedMotion.matches ? "smooth" : "auto" });
+        markCurrent(index);
+      }
+
+      rail.addEventListener("scroll", () => {
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          const middle = rail.getBoundingClientRect().left + rail.clientWidth / 2;
+          let closest = 0;
+          let nearest = Infinity;
+          cards.forEach((card, index) => {
+            const box = card.getBoundingClientRect();
+            const distance = Math.abs(box.left + box.width / 2 - middle);
+            if (distance < nearest) {
+              nearest = distance;
+              closest = index;
+            }
+          });
+          markCurrent(closest);
+        });
+      }, { passive: true });
+
+      dots.forEach(dot => dot.addEventListener("click", () => centerCard(Number(dot.dataset.slide), true)));
+      function keepSelectedCardCentered() {
+        const width = rail.clientWidth;
+        if (!width || width === railWidth) return;
+        railWidth = width;
+        centerCard(current, false);
+      }
+
+      if (typeof ResizeObserver === "function") {
+        new ResizeObserver(keepSelectedCardCentered).observe(rail);
+      } else {
+        window.addEventListener("resize", keepSelectedCardCentered);
+      }
+      centerCard(1, false);
+
+      const menuToggle = document.querySelector("#menu-toggle");
+      const menu = document.querySelector("#quick-menu");
+      function closeMenu(restoreFocus = false) {
+        menu.hidden = true;
+        menuToggle.setAttribute("aria-expanded", "false");
+        if (restoreFocus) menuToggle.focus();
+      }
+      menuToggle.addEventListener("click", () => {
+        if (!menu.hidden) return closeMenu();
+        menu.hidden = false;
+        menuToggle.setAttribute("aria-expanded", "true");
+        menu.querySelector("a").focus();
+      });
+      document.addEventListener("click", event => {
+        if (!menu.hidden && !menu.contains(event.target) && !menuToggle.contains(event.target)) closeMenu();
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !menu.hidden) closeMenu(true);
+      });
+      menu.addEventListener("click", event => {
+        if (event.target.closest("a")) closeMenu();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+.sm-sos {
+    display: flex;
+    justify-content: center;
+    margin: 14px 0 18px;
+}
+
+.sm-sos .sm-sos__trigger,
+.sm-sos .sm-sos__dialog button,
+.sm-sos .sm-sos__cvv {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sm-sos .sm-sos__trigger {
+    min-width: 112px;
+    border-radius: 999px;
+    background: #bb3b20;
+    color: #fff;
+    letter-spacing: .11em;
+    box-shadow: 0 4px 12px #bb3b2033;
+}
+
+.sm-sos .sm-sos__trigger:hover {
+    background: #a83019;
+}
+
+.sm-sos .sm-sos__dialog {
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(440px, calc(100% - 24px));
+    max-height: min(90vh, 720px);
+    max-height: min(90dvh, 720px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 18px;
+    border: 1px solid #e9dfe9;
+    border-radius: 22px;
+    background: #fff;
+    color: #302633;
+    text-align: left;
+    box-shadow: 0 16px 52px #24182d44;
+}
+
+.sm-sos__dialog::backdrop {
+    background: #21182799;
+}
+
+.sm-sos .sm-sos__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.sm-sos .sm-sos__dialog h2,
+.sm-sos .sm-sos__dialog h3 {
+    margin: 0;
+    color: #302633;
+    line-height: 1.25;
+}
+
+.sm-sos .sm-sos__dialog h2 { font-size: 1.25rem; }
+.sm-sos .sm-sos__dialog h3 { font-size: 1rem; }
+
+.sm-sos .sm-sos__dialog p {
+    margin: 8px 0;
+    line-height: 1.45;
+}
+
+.sm-sos .sm-sos__dialog button {
+    background: #f2ebf6;
+    color: #492c58;
+}
+
+.sm-sos .sm-sos__actions,
+.sm-sos .sm-sos__phone {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.sm-sos .sm-sos__phone[hidden] {
+    display: none;
+}
+
+.sm-sos .sm-sos__cvv {
+    display: grid;
+    gap: 2px;
+    background: #59376b;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+}
+
+.sm-sos .sm-sos__cvv span {
+    font-size: .82rem;
+    font-weight: 500;
+}
+
+.sm-sos .sm-sos__phone input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #9a869f;
+    border-radius: 10px;
+    background: #fff;
+    color: #302633;
+    font: inherit;
+    font-size: 1rem;
+}
+
+.sm-sos .sm-sos__error {
+    color: #a52d1b;
+}
+
+.sm-sos .sm-sos__error:empty {
+    margin: 0;
+}
+
+.sm-sos .sm-sos__dialog .sm-sos__emergency {
+    margin: 14px 0;
+    padding: 10px 12px;
+    border-left: 3px solid #bb3b20;
+    background: #fff2eb;
+    font-size: .875rem;
+}
+
+.sm-sos .sm-sos__emergency a {
+    color: #8d2516;
+    text-decoration: underline;
+}
+
+.sm-sos .sm-sos__breathing {
+    padding: 12px;
+    border-radius: 14px;
+    background: #faf6fc;
+}
+
+.sm-sos .sm-sos__phase {
+    font-weight: 700;
+    color: #59376b;
+}
+
+.sm-sos .sm-sos__dialog .sm-sos__message {
+    margin: 12px 0 0;
+    min-height: 2.9em;
+    color: #594663;
+}
+
+.sm-sos :focus-visible {
+    outline: 3px solid #804596;
+    outline-offset: 3px;
+}
